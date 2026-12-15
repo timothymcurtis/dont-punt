@@ -38,13 +38,15 @@ npx skills add timothymcurtis/dont-punt
 
 For always-on with this route, use the paste-in block below.
 
+The mode is stored in `~/.claude/dont-punt`, or `$CLAUDE_CONFIG_DIR/dont-punt` if that variable is set. The file holds `always` or `ondemand`, and the default is ondemand. `/dont-punt always` and `/dont-punt ondemand` edit it for you.
+
 ## Claude.ai
 
 1. Download `dont-punt.zip` from the [latest release](https://github.com/timothymcurtis/dont-punt/releases/latest).
-2. In Claude.ai's Skills settings, upload the zip. Per Anthropic's help page, that is Customize > Skills > + > Create skill > Upload a skill. If your sidebar shows Plugins, use Add > Upload plugin.
+2. Upload the zip, per Anthropic's [help page](https://support.claude.com/en/articles/12512180). Click Plugins in the sidebar (or go to claude.ai/plugins), click Add, then Upload plugin. If your sidebar still shows Customize, go to Customize > Skills, click +, click Create skill, then Upload a skill.
 3. In a chat, type `/dont-punt` when you want it on.
 
-Claude may not load the skill on its own, so expect to call it yourself. For always-on in chat, paste the block below into Settings > Profile preferences, or into a project's instructions.
+Claude may not load the skill on its own, so expect to call it yourself. For always-on in chat, paste this into your Claude.ai profile preferences or a project's instructions: the block below.
 
 ## Other tools
 

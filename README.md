@@ -18,7 +18,7 @@ claude plugin install dont-punt@dont-punt
 Other routes:
 
 - Any agent that supports skills: `npx skills add timothymcurtis/dont-punt` (skill only, no hook, needs Node 22.20+).
-- Claude.ai: upload `dont-punt.zip` from the [latest release](https://github.com/timothymcurtis/dont-punt/releases/latest) in Claude.ai's Skills settings.
+- Claude.ai: upload `dont-punt.zip` from the [latest release](https://github.com/timothymcurtis/dont-punt/releases/latest). Steps are in [INSTALL.md](INSTALL.md).
 
 Full steps, update and uninstall are in [INSTALL.md](INSTALL.md).
 
@@ -26,7 +26,7 @@ Full steps, update and uninstall are in [INSTALL.md](INSTALL.md).
 
 When Claude is about to write "I don't know," "TBD" or "check with your team," it checks first. It searches, reads your docs and files, and makes read-only calls. Then it answers and names the source. If it finds nothing, it says what it checked and asks you once.
 
-It never writes to your systems or spends credits without asking.
+It never writes to your systems or spends credits without asking. Local scratch files (notes, test scripts) and read-only runs are fine.
 
 ## Before / After
 
@@ -61,7 +61,9 @@ The rules then load at the start of every session. Switch back with `/dont-punt 
 
 Other commands: `/dont-punt` (on for this session), `/dont-punt stop` (off for this session), `/dont-punt status` (show the saved setting).
 
-In Claude.ai and other tools, paste this block into your standing instructions (Claude.ai: Settings > Profile preferences, or a project's instructions; elsewhere: `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`). In Claude.ai most people will type `/dont-punt` themselves, because the skill may not load on its own.
+The mode is stored in `~/.claude/dont-punt`, or `$CLAUDE_CONFIG_DIR/dont-punt` if that variable is set. The file holds `always` or `ondemand`, and the default is ondemand. `/dont-punt always` and `/dont-punt ondemand` edit it for you.
+
+In Claude.ai and other tools, paste this block into your standing instructions. In Claude.ai, paste it into your profile preferences or a project's instructions. Elsewhere, use `CLAUDE.md`, `AGENTS.md` or `GEMINI.md`. In Claude.ai most people will type `/dont-punt` themselves, because the skill may not load on its own.
 
 ````markdown
 ## dont-punt

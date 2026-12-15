@@ -13,7 +13,6 @@ test("README has install commands and links", () => {
     "claude plugin marketplace add timothymcurtis/dont-punt",
     "claude plugin install dont-punt@dont-punt",
     "npx skills add timothymcurtis/dont-punt",
-    "/dont-punt always",
     "MIT",
     "timothycurtis.net",
     "https://linkedin.com/in/timothymcurtis",
@@ -21,6 +20,16 @@ test("README has install commands and links", () => {
     "no-obvious-questions",
     "dont-punt.zip",
   ]) assert.ok(r.includes(s), `README missing: ${s}`);
+});
+
+test("README lists all five commands", () => {
+  const r = read("README.md");
+  for (const c of ["/dont-punt", "/dont-punt stop", "/dont-punt status", "/dont-punt always", "/dont-punt ondemand"])
+    assert.ok(r.includes("`" + c + "`") || r.includes(c + "\n"), `README missing: ${c}`);
+});
+
+test("INSTALL contains the paste-in block verbatim", () => {
+  assert.ok(read("INSTALL.md").includes(read("snippets/paste-in.md").trim()));
 });
 
 test("README contains the paste-in block verbatim", () => {

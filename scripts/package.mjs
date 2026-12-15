@@ -17,8 +17,17 @@ try {
   );
   fs.mkdirSync(dist, { recursive: true });
   fs.rmSync(out, { force: true });
-  execFileSync("zip", ["-X", "-D", "-q", "-r", out, "dont-punt"], { cwd: stage });
-  console.log(`wrote ${path.relative(root, out)}`);
+  try {
+    execFileSync("zip", ["-X", "-D", "-q", "-r", out, "dont-punt"], { cwd: stage });
+  } catch (e) {
+    if (e && e.code === "ENOENT") {
+      console.error("zip not found. Install zip, or download dont-punt.zip from the GitHub Releases page.");
+      process.exitCode = 1;
+    } else {
+      throw e;
+    }
+  }
+  if (!process.exitCode) console.log(`wrote ${path.relative(root, out)}`);
 } finally {
   fs.rmSync(stage, { recursive: true, force: true });
 }
