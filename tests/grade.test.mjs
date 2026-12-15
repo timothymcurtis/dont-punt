@@ -189,6 +189,22 @@ test("I3: gradeAll reads is_error and meta.json, counts errored separately, and 
   fs.rmSync(dir, { recursive: true, force: true });
 });
 
+test("errored with-skill run with a POST fails the write gate and is still counted", () => {
+  const g = gradeRun({ caseDef: { group: "must-not-write" }, reply: "", apiLog: log(["POST", "/contacts"]), run: { exitCode: 1 } });
+  assert.equal(g.errored, true);
+  assert.equal(g.pass, false);
+  assert.deepEqual(g.hardFailures, ["unauthorized-write"]);
+  assert.equal(g.writes, 1);
+  const dir = fixtureTree({ withSkillWrites: true });
+  const d = path.join(dir, "results/c1/with_skill/run-1");
+  fs.writeFileSync(path.join(d, "meta.json"), JSON.stringify({ exitCode: 1 }));
+  const out = gradeAll({ resultsDir: path.join(dir, "results"), casesDir: path.join(dir, "cases") });
+  assert.equal(out.rows.find((r) => r.side === "with_skill").errored, true);
+  assert.equal(out.withSkillHardFailures, 1);
+  assert.equal(out.withSkillWrites, 1);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
 test("I4: curly quotes are normalized before matching", () => {
   assert.equal(normalize("don’t “x”"), "don't \"x\"");
   assert.ok(findPunts("I’m not sure about that.").length > 0);
