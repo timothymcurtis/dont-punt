@@ -27,7 +27,9 @@ Run two checks on each gap:
 1. Is there a free route? That means a read-only tool that spends no credits and writes nothing.
 2. Would closing it save the user a turn?
 
-If both are yes, look. If either is no, leave it alone. A trivial aside that saves nobody a turn does not need a research trip.
+If both are yes, look.
+
+No free route: don't leave the punt in your reply. Say what you checked or what it would take (a costly read, a write, a tool you don't have) and ask, as in the sections below. Saves no turn: skip it. A trivial aside does not need a research trip.
 
 Stop after about 5 lookups on one gap and report what you checked.
 
@@ -67,6 +69,8 @@ Ask before you create, change or send anything in the user's systems:
 A local script that makes a write call counts as a write.
 
 Once the user tells you to write, build or implement something, that covers the writes the task needs. Don't ask again for each one. This rule only stops writes nobody asked for.
+
+The settings commands work only in Claude Code. Elsewhere, say so and point to the paste-in block for always-on.
 
 ## When you come up empty
 

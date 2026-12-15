@@ -8,7 +8,7 @@ You need a real Claude Code install and credentials in the environment: `ANTHROP
 
 1. Check the CLI: `claude --version`.
 2. One case, one run, both sides: `node evals/run.mjs --runs 1 --case should-look-local-docs`
-3. Full suite: `node evals/run.mjs --runs 3`. It prints the planned run count before starting (27 cases x 2 sides x runs).
+3. Full suite: `node evals/run.mjs --runs 3`. It prints the planned run count before starting (27 cases x 2 sides x runs). Worst case at 3 runs is 162 runs x $1 cap = $162, plus grading.
 4. Grade: `node evals/grade.mjs` (add `--model-grade` for a grader-model pass on punts and invented facts).
 5. Read `evals/benchmark.md`. Hard gates on the with-skill side must be zero. Set the soft bars from the baseline column.
 

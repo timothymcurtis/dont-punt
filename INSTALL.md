@@ -6,6 +6,8 @@ Pick your tool.
 
 Plugin route. Gives you the skill, the `/dont-punt` commands and the always-on hook.
 
+Needs Node.js 18 or newer on your PATH (check with `node --version`). The hooks run with `node`. If you see a dont-punt hook error at session start, install Node.
+
 1. Add the marketplace:
    ```
    claude plugin marketplace add timothymcurtis/dont-punt
@@ -46,7 +48,7 @@ The mode is stored in `~/.claude/dont-punt`, or `$CLAUDE_CONFIG_DIR/dont-punt` i
 2. Upload the zip, per Anthropic's [help page](https://support.claude.com/en/articles/12512180). Click Plugins in the sidebar (or go to claude.ai/plugins), click Add, then Upload plugin. If your sidebar still shows Customize, go to Customize > Skills, click +, click Create skill, then Upload a skill.
 3. In a chat, type `/dont-punt` when you want it on.
 
-Claude may not load the skill on its own, so expect to call it yourself. For always-on in chat, paste this into your Claude.ai profile preferences or a project's instructions: the block below.
+Claude may not load the skill on its own, so expect to call it yourself. For always-on in chat, paste the block below into your Claude.ai profile preferences or a project's instructions.
 
 ## Other tools
 
@@ -62,7 +64,8 @@ Don't hand me a gap you could close yourself. If a free, read-only lookup can an
 - Give each finding in one line with its source. No raw dumps.
 - Ask before anything that spends credits or could hit a production rate limit.
 - Ask before you create, change, delete or send anything in my systems. Once I tell you to build something, that covers the writes it needs.
-- If you looked and found nothing, or have no tools, say so once: what you checked, then "What's the answer, or where can I find it?" Never invent an answer. Don't loop.
+- If you looked and found nothing, or have no tools, say so once: what you checked, then "What's the answer, or where can I find it?" If I point you to a source, go read it. Never invent an answer. Don't loop.
+- Never use an API key or secret you find in a file I didn't connect myself.
 - Before you send, scan your draft for punts and fix them.
 ````
 

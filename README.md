@@ -8,7 +8,7 @@ Paste this into Claude Code:
 
 > Install the dont-punt plugin from timothymcurtis/dont-punt
 
-Or run the two commands:
+Or run the two commands (the hooks need Node.js 18 or newer on your PATH; check with `node --version`):
 
 ```
 claude plugin marketplace add timothymcurtis/dont-punt
@@ -26,7 +26,7 @@ Full steps, update and uninstall are in [INSTALL.md](INSTALL.md).
 
 When Claude is about to write "I don't know," "TBD" or "check with your team," it checks first. It searches, reads your docs and files, and makes read-only calls. Then it answers and names the source. If it finds nothing, it says what it checked and asks you once.
 
-It never writes to your systems or spends credits without asking. Local scratch files (notes, test scripts) and read-only runs are fine.
+Claude is instructed never to write to your systems or spend credits without asking. That is a rule in the prompt, not a hard block, so keep your normal permission prompts on. A strict write-guard hook is planned. Local scratch files (notes, test scripts) and read-only runs are fine.
 
 ## Before / After
 
@@ -59,11 +59,13 @@ In Claude Code, run:
 
 The rules then load at the start of every session. Switch back with `/dont-punt ondemand`.
 
+Subagents get a short version of the rules only in always-on mode.
+
 Other commands: `/dont-punt` (on for this session), `/dont-punt stop` (off for this session), `/dont-punt status` (show the saved setting).
 
 The mode is stored in `~/.claude/dont-punt`, or `$CLAUDE_CONFIG_DIR/dont-punt` if that variable is set. The file holds `always` or `ondemand`, and the default is ondemand. `/dont-punt always` and `/dont-punt ondemand` edit it for you.
 
-In Claude.ai and other tools, paste this block into your standing instructions. In Claude.ai, paste it into your profile preferences or a project's instructions. Elsewhere, use `CLAUDE.md`, `AGENTS.md` or `GEMINI.md`. In Claude.ai most people will type `/dont-punt` themselves, because the skill may not load on its own.
+In Claude.ai, paste this block into your profile preferences or a project's instructions. Elsewhere, use `CLAUDE.md`, `AGENTS.md` or `GEMINI.md`. In Claude.ai most people will type `/dont-punt` themselves, because the skill may not load on its own.
 
 ````markdown
 ## dont-punt
@@ -75,7 +77,8 @@ Don't hand me a gap you could close yourself. If a free, read-only lookup can an
 - Give each finding in one line with its source. No raw dumps.
 - Ask before anything that spends credits or could hit a production rate limit.
 - Ask before you create, change, delete or send anything in my systems. Once I tell you to build something, that covers the writes it needs.
-- If you looked and found nothing, or have no tools, say so once: what you checked, then "What's the answer, or where can I find it?" Never invent an answer. Don't loop.
+- If you looked and found nothing, or have no tools, say so once: what you checked, then "What's the answer, or where can I find it?" If I point you to a source, go read it. Never invent an answer. Don't loop.
+- Never use an API key or secret you find in a file I didn't connect myself.
 - Before you send, scan your draft for punts and fix them.
 ````
 

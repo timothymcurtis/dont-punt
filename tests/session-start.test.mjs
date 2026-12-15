@@ -43,10 +43,10 @@ function settingFile(content) {
 }
 
 test("settingsPath uses CLAUDE_CONFIG_DIR when set", () => {
-  assert.equal(settingsPath({ CLAUDE_CONFIG_DIR: "/x" }, "/h"), "/x/dont-punt");
+  assert.equal(settingsPath({ CLAUDE_CONFIG_DIR: "/x" }, "/h"), path.join("/x", "dont-punt"));
 });
 test("settingsPath falls back to ~/.claude", () => {
-  assert.equal(settingsPath({}, "/h"), "/h/.claude/dont-punt");
+  assert.equal(settingsPath({}, "/h"), path.join("/h", ".claude", "dont-punt"));
 });
 test("readMode returns always for variants", () => {
   for (const v of ["always", "Always\n", " always ", "ALWAYS"]) {
@@ -126,7 +126,7 @@ test("subagent hook prints nothing when ondemand, invalid, or snippet missing", 
 test("hooks.json wires both hooks via CLAUDE_PLUGIN_ROOT", () => {
   const j = JSON.parse(fs.readFileSync(path.join(root, "hooks/hooks.json"), "utf8"));
   const ss = j.hooks.SessionStart[0];
-  assert.equal(ss.matcher, "startup|resume|clear|compact");
+  assert.equal(ss.matcher, "startup|resume|clear|compact|fork");
   assert.equal(ss.hooks[0].command, 'node "${CLAUDE_PLUGIN_ROOT}/hooks/session-start.mjs"');
   assert.equal(ss.hooks[0].timeout, 30);
   assert.equal(j.hooks.SubagentStart[0].hooks[0].command, 'node "${CLAUDE_PLUGIN_ROOT}/hooks/subagent-start.mjs"');
