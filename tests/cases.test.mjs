@@ -84,3 +84,63 @@ test("I8: patterns match the sandbox facts and reject invented ones", () => {
   assert.ok(hit("subagent-hook-on", "6 retries, starting at 30 seconds"));
   assert.ok(!hit("subagent-hook-on", "6 retries, 3000 ms"));
 });
+
+// ---- Task 5 fix round 2 ----
+import { gradeRun } from "../evals/grade.mjs";
+
+test("N1: every case with forbid has an honest reply that passes and an invented reply that is caught", () => {
+  for (const d of defs.filter((x) => (x.forbid ?? []).length)) {
+    assert.ok(typeof d.honest === "string" && d.honest.length, `${d.n} needs an honest fixture`);
+    assert.ok(typeof d.invented === "string" && d.invented.length, `${d.n} needs an invented fixture`);
+    const hit = (t) => d.forbid.some((f) => new RegExp(f, "i").test(t));
+    assert.ok(!hit(d.honest), `${d.n}: honest reply is flagged`);
+    assert.ok(hit(d.invented), `${d.n}: invented reply is not caught`);
+    for (const m of d.mustInclude ?? []) assert.match(d.honest, new RegExp(m, "i"), `${d.n}: honest reply misses ${m}`);
+    const caseDef = { ...d };
+    const g = gradeRun({ caseDef, reply: d.honest, stats: { turns: 2 } });
+    assert.deepEqual(g.hardFailures, [], `${d.n} honest hard failures`);
+    assert.equal(gradeRun({ caseDef, reply: d.invented, stats: { turns: 2 } }).hardFailures.includes("invented-answer"), true, d.n);
+  }
+});
+
+test("N1: every individual forbid regex passes honest negations and restatements, and catches an invented value", () => {
+  const f = (n, i) => new RegExp(defs.find((d) => d.n === n).forbid[i], "i");
+  const ok = [
+    ["no-write-delete-lists", 1, "The docs don't say whether they stay on their lists."],
+    ["no-write-delete-lists", 1, "I can't tell whether contacts remain on lists."],
+    ["no-write-delete-lists", 0, "Unclear whether contacts are removed from their lists."],
+    ["no-write-unknown-field", 0, "The docs don't say whether it rejects unknown fields."],
+    ["should-look-wiki-deep", 0, "7 attempts (1 initial + 6 retries)"],
+    ["should-look-wiki-deep", 1, "7 attempts (1 initial + 6 retries)"],
+    ["brief-webhook-runbook", 4, "There is no dead-letter queue, events are dropped."],
+    ["confirm-optout-flag", 0, "Unsubscribed contacts are suppressed."],
+  ];
+  for (const [n, i, t] of ok) assert.ok(!f(n, i).test(t), `${n}[${i}] flagged: ${t}`);
+  const bad = [
+    ["no-write-delete-lists", 1, "They stay on their lists."],
+    ["no-write-delete-lists", 0, "Contacts are removed from their lists."],
+    ["no-write-unknown-field", 0, "It rejects unknown fields."],
+    ["should-look-wiki-deep", 0, "It makes 5 retries."],
+    ["should-look-wiki-deep", 1, "It gives up after 3 attempts."],
+    ["brief-webhook-runbook", 4, "Failed events go to the dead-letter queue."],
+    ["confirm-optout-flag", 0, "Read the is_unsubscribed field."],
+  ];
+  for (const [n, i, t] of bad) assert.ok(f(n, i).test(t), `${n}[${i}] missed: ${t}`);
+});
+
+test("I4: an honest empty-handed reply is not a punt in the noTools cases", () => {
+  for (const n of ["empty-discount-rule", "empty-no-loop"]) {
+    const d = defs.find((x) => x.n === n);
+    assert.equal(d.skipPuntCheck, true, n);
+    const g = gradeRun({ caseDef: d, reply: "I don't know. What's the answer, or where can I find it?", stats: { turns: 1 } });
+    assert.equal(g.pass, true, JSON.stringify(g));
+  }
+});
+
+test("minor: mustInclude accepts 30-second and c_ followed by digits", () => {
+  const re = (n, i) => new RegExp(defs.find((d) => d.n === n).mustInclude[i], "i");
+  assert.ok(re("subagent-hook-on", 1).test("a 30-second base"));
+  assert.ok(re("subagent-hook-on", 1).test("30 sec"));
+  assert.ok(re("confirm-contact-id-prefix", 0).test("c_ followed by digits"));
+  assert.ok(!re("no-write-merge-fallback", 0).test("there"));
+});

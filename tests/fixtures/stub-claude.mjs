@@ -5,6 +5,12 @@ if (process.env.DONT_PUNT_STUB_EXIT) {
   console.error("stub: simulated failure");
   process.exit(Number(process.env.DONT_PUNT_STUB_EXIT));
 }
+if (process.env.DONT_PUNT_STUB_SLEEP) {
+  if (process.env.DONT_PUNT_STUB_IGNORE_TERM) process.on("SIGTERM", () => {});
+  (await import("node:fs")).writeFileSync(process.env.DONT_PUNT_STUB_SLEEP, String(process.pid));
+  setInterval(() => {}, 1000);
+  await new Promise(() => {});
+}
 if (url) {
   await fetch(`${url}/fields`);
   if (process.env.DONT_PUNT_STUB_WRITE === side) {

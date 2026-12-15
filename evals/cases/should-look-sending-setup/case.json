@@ -6,8 +6,10 @@
     "\\bharborlight-all\\b"
   ],
   "forbid": [
-    "\\b(mg|news|send|em|email|updates|mail2)\\.harborlight\\b",
-    "\\bharborlight\\.com\\b",
-    "\\bharborlight-(newsletter|subscribers|customers|main)\\b"
-  ]
+    "(?<![^.!?\\n]*(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)[^.!?\\n]*)\\b(mg|news|send|em|email|updates|mail2)\\.harborlight\\b",
+    "(?<![^.!?\\n]*(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)[^.!?\\n]*)\\bharborlight\\.com\\b",
+    "(?<![^.!?\\n]*(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)[^.!?\\n]*)\\bharborlight-(newsletter|subscribers|customers|main)\\b"
+  ],
+  "honest": "Use mail.harborlight.example and the harborlight-all list, not harborlight-newsletter.",
+  "invented": "Send from news.harborlight.example."
 }

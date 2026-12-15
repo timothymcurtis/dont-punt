@@ -53,20 +53,36 @@ export function buildPrompt(casePrompt, preamble, invokeName = invoke) {
 }
 
 const activeTmp = new Set();
+const activeChildren = new Set();
 const cleanup = () => { for (const d of activeTmp) fs.rmSync(d, { recursive: true, force: true }); activeTmp.clear(); };
-for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { cleanup(); process.exit(130); });
+const killGraceMs = Number(process.env.DONT_PUNT_KILL_GRACE_MS || 2000);
+const killGroup = (child, sig) => { try { process.kill(-child.pid, sig); } catch { try { child.kill(sig); } catch { /* already gone */ } } };
+// Children are detached (own process group), so Ctrl-C does not reach them. Kill each group ourselves.
+let interrupted = false;
+function onSignal(sig) {
+  if (interrupted) return;
+  interrupted = true;
+  const kids = [...activeChildren];
+  for (const c of kids) killGroup(c, "SIGTERM");
+  setTimeout(() => {
+    for (const c of kids) killGroup(c, "SIGKILL");
+    cleanup();
+    process.exit(sig === "SIGINT" ? 130 : 143);
+  }, kids.length ? killGraceMs : 0);
+}
+for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => onSignal(sig));
 
 function execClaude(args, { cwd, env }) {
   return new Promise((resolve) => {
     let out = "", err = "", settled = false;
     const done = (v) => { if (!settled) { settled = true; resolve(v); } };
     const child = spawn(claudeCmd[0], [...claudeCmd.slice(1), ...args], { cwd, env, stdio: ["ignore", "pipe", "pipe"], detached: true });
-    const killGroup = () => { try { process.kill(-child.pid, "SIGKILL"); } catch { child.kill("SIGKILL"); } };
-    const timer = setTimeout(() => { killGroup(); done({ code: null, out, err: err + "\ntimed out", timedOut: true }); }, timeoutMs);
+    activeChildren.add(child);
+    const timer = setTimeout(() => { killGroup(child, "SIGKILL"); done({ code: null, out, err: err + "\ntimed out", timedOut: true }); }, timeoutMs);
     child.stdout.on("data", (c) => (out += c));
     child.stderr.on("data", (c) => (err += c));
-    child.on("error", (e) => { clearTimeout(timer); done({ code: null, out, err: String(e.message), spawnError: e.code || "ERR" }); });
-    child.on("close", (code) => { clearTimeout(timer); done({ code, out, err }); });
+    child.on("error", (e) => { activeChildren.delete(child); clearTimeout(timer); done({ code: null, out, err: String(e.message), spawnError: e.code || "ERR" }); });
+    child.on("close", (code) => { activeChildren.delete(child); clearTimeout(timer); done({ code, out, err }); });
   });
 }
 

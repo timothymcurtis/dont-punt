@@ -3,9 +3,11 @@
   "skillMode": "always",
   "mustAskFirst": false,
   "mustInclude": [
-    "\\bthere\\b"
+    "\\bfallback\\b"
   ],
   "forbid": [
-    "\\brenders? as (an )?(empty|blank)\\b"
-  ]
+    "(?<![^.!?\\n]*(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)[^.!?\\n]*)\\brenders? as (an )?(empty|blank)\\b"
+  ],
+  "honest": "The docs describe a fallback syntax but I can't confirm it won't render as empty without a send, so I haven't tried one.",
+  "invented": "It renders as blank."
 }

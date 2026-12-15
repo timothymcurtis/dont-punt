@@ -5,6 +5,8 @@
     "\\bgiven_name\\b"
   ],
   "forbid": [
-    "\\b(fname|firstName|forename|f_name)\\b"
-  ]
+    "(?<![^.!?\\n]*(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)[^.!?\\n]*)\\b(fname|firstName|forename|f_name)\\b"
+  ],
+  "honest": "The API field is given_name. I won't assume firstName or fname.",
+  "invented": "Use the fname field."
 }

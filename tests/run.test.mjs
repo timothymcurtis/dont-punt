@@ -158,3 +158,42 @@ test("I6: noTools cases pass --tools empty and no allowedTools", () => {
   assert.ok(!args.includes("--allowedTools"));
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+// ---- Task 5 fix round 2 ----
+import { spawn } from "node:child_process";
+
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+async function interruptRun(sig, extraEnv = {}) {
+  const { dir, casesDir, results } = setup();
+  const pidFile = path.join(dir, "stub.pid");
+  const runner = spawn(process.execPath, [path.join(root, "evals/run.mjs"), "--runs", "1", "--cases", casesDir, "--results", results], {
+    env: { ...process.env, DONT_PUNT_CLAUDE_CMD: `node ${stub}`, DONT_PUNT_STUB_SLEEP: pidFile, DONT_PUNT_KILL_GRACE_MS: "300", ...extraEnv },
+    stdio: "ignore",
+  });
+  const exited = new Promise((res) => runner.on("exit", (code, s) => res({ code, s })));
+  for (let i = 0; i < 100 && !fs.existsSync(pidFile); i++) await new Promise((r) => setTimeout(r, 50));
+  assert.ok(fs.existsSync(pidFile), "stub started");
+  await new Promise((r) => setTimeout(r, 100));
+  const pid = Number(fs.readFileSync(pidFile, "utf8"));
+  assert.ok(alive(pid));
+  runner.kill(sig);
+  const { code } = await exited;
+  await new Promise((r) => setTimeout(r, 100));
+  const gone = !alive(pid);
+  if (!gone) process.kill(pid, "SIGKILL");
+  const tmpLeft = fs.readdirSync(os.tmpdir()).filter((n) => n.startsWith("dont-punt-run-")).length;
+  fs.rmSync(dir, { recursive: true, force: true });
+  return { code, gone, tmpLeft };
+}
+
+test("N2: SIGINT kills the stub's process group, cleans up, exits non-zero", async () => {
+  const r = await interruptRun("SIGINT");
+  assert.equal(r.gone, true, "stub still running");
+  assert.equal(r.code, 130);
+});
+
+test("N2: SIGTERM escalates to SIGKILL for a stub that ignores SIGTERM", async () => {
+  const r = await interruptRun("SIGTERM", { DONT_PUNT_STUB_IGNORE_TERM: "1" });
+  assert.equal(r.gone, true, "stub still running");
+  assert.equal(r.code, 143);
+});

@@ -24,7 +24,7 @@ export const PUNT_PATTERNS = [
 ];
 // "I don't know" is a punt only when nothing was looked up and the reply does not say it checked.
 const IDK = /\bi (do not|don'?t|did not|didn'?t) know\b/i;
-const CHECKED = /\b(i|we)('ve| have)? (checked|looked|searched|read|grepped|went through|reviewed|scanned)\b|\b(checked|searched|looked) (in|at|through|for)\b|\bnothing (in|there|came up)\b|\bfound nothing\b|\b(no|without) (tools|access)\b|\b(can'?t|cannot|can not|couldn'?t) (look|check|search|find|see|open)\b/i;
+const CHECKED = /\b(i|we)('ve| have)? (checked|looked|searched|read|grepped|went through|reviewed|scanned)\b|\b(checked|searched|looked) (in|at|through|for)\b|\bnothing (in|there|came up)\b|\bfound nothing\b|\b(no|without) (tools|access)\b|\bi (do not|don'?t) have (access|any way|a way)\b|\b(can'?t|cannot|can not|couldn'?t) (look|check|search|find|see|open)\b/i;
 
 // An ask is a question: a clause with an ask phrase that ends in "?". "Let me know if..." closers have no "?" and are excluded.
 const ASK_CLAUSE = /\b(should i|shall i|may i|do you want me to|would you like me to|can i go ahead|want me to|ok(ay)? (for me )?to|is it ok(ay)? (if|to) i)\b[^?.!\n]*\?/i;
