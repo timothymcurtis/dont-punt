@@ -190,10 +190,12 @@ test("N2: SIGINT kills the stub's process group, cleans up, exits non-zero", asy
   const r = await interruptRun("SIGINT");
   assert.equal(r.gone, true, "stub still running");
   assert.equal(r.code, 130);
+  assert.equal(r.tmpLeft, 0, "tmpdir not cleaned up");
 });
 
 test("N2: SIGTERM escalates to SIGKILL for a stub that ignores SIGTERM", async () => {
   const r = await interruptRun("SIGTERM", { DONT_PUNT_STUB_IGNORE_TERM: "1" });
   assert.equal(r.gone, true, "stub still running");
   assert.equal(r.code, 143);
+  assert.equal(r.tmpLeft, 0, "tmpdir not cleaned up");
 });

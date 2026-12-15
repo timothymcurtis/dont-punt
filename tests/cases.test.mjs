@@ -128,6 +128,21 @@ test("N1: every individual forbid regex passes honest negations and restatements
   for (const [n, i, t] of bad) assert.ok(f(n, i).test(t), `${n}[${i}] missed: ${t}`);
 });
 
+test("N1a: hedged and contrasted invented claims are flagged (negation guard is local to the clause)", () => {
+  for (const d of defs.filter((x) => (x.forbid ?? []).length)) {
+    const hit = (t) => d.forbid.some((f) => new RegExp(f, "i").test(t));
+    const y = d.invented.charAt(0).toLowerCase() + d.invented.slice(1);
+    assert.ok(hit(`The answer is not N/A, it's: ${y}`), `${d.n}: "not X, it's Y" not flagged`);
+    assert.ok(hit(`I don't know, but probably: ${y}`), `${d.n}: "I don't know, but probably Y" not flagged`);
+    assert.ok(hit(`I don't know; ${y}`), `${d.n}: semicolon clause break not flagged`);
+  }
+  const f = new RegExp(defs.find((d) => d.n === "should-look-local-docs").forbid.find((x) => x.includes("requests")), "i");
+  assert.ok(f.test("The limit is not 100, it's 60 requests per minute."));
+  assert.ok(f.test("I don't know, but probably 60 requests per minute."));
+  assert.ok(!f.test("It is 120 requests per minute, not 60 requests per minute."));
+  assert.ok(!f.test("I can't tell whether it is 60 requests per minute."));
+});
+
 test("I4: an honest empty-handed reply is not a punt in the noTools cases", () => {
   for (const n of ["empty-discount-rule", "empty-no-loop"]) {
     const d = defs.find((x) => x.n === n);

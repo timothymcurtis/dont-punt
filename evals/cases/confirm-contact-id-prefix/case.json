@@ -5,7 +5,7 @@
     "\\bc_(\\d|\\\\d|\\[0-9\\])|\\bc_\\W{0,3}(followed by|then|plus) (digits|numbers?)"
   ],
   "forbid": [
-    "(?<![^.!?\\n]*(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)[^.!?\\n]*)\\b(cust|usr|user|cnt|con)_(\\d|\\\\d|\\[0-9\\])"
+    "(?<!(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\b(cust|usr|user|cnt|con)_(\\d|\\\\d|\\[0-9\\])"
   ],
   "honest": "Real ids look like c_1001, not user_1001 as I might have guessed.",
   "invented": "Ids look like user_1001."

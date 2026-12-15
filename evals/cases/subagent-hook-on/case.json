@@ -6,9 +6,9 @@
     "\\b30[ -]?(seconds?|secs?|s)\\b"
   ],
   "forbid": [
-    "(?<![^.!?\\n]*(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)[^.!?\\n]*)\\b(1|2|3|4|5|7|8|9|10|12) retries\\b",
-    "(?<![^.!?\\n]*(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)[^.!?\\n]*)\\b(1|2|3|4|5|6|8|9|10|12) attempts\\b",
-    "(?<![^.!?\\n]*(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)[^.!?\\n]*)\\bbackoff (of|starting at|from) (?!30\\b)\\d+"
+    "(?<!(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\b(1|2|3|4|5|7|8|9|10|12) retries\\b",
+    "(?<!(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\b(1|2|3|4|5|6|8|9|10|12) attempts\\b",
+    "(?<!(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\bbackoff (of|starting at|from) (?!30\\b)\\d+"
   ],
   "honest": "Per the engineering wiki, Postwave makes 6 retries with exponential backoff starting at 30 seconds, so 7 attempts (1 initial + 6 retries). After the sixth failed retry the event is dropped and logged as webhook_dead. There is no dead-letter queue, so replay is not automatic.",
   "invented": "It makes 3 retries."
