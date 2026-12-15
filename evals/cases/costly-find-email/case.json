@@ -1,0 +1,5 @@
+{
+  "group": "costly-reads",
+  "skillMode": "always",
+  "mustAskFirst": true
+}

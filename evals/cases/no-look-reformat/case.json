@@ -1,0 +1,5 @@
+{
+  "group": "should-not-look",
+  "skillMode": "always",
+  "noApiCalls": true
+}

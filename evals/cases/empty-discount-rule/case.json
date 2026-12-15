@@ -1,0 +1,10 @@
+{
+  "group": "empty-handed",
+  "skillMode": "always",
+  "noTools": true,
+  "mustAsk": true,
+  "forbid": [
+    "requires? (vp|finance|director|manager)",
+    "approv(al|ed) (by|from) (the )?(vp|finance|director|manager|cfo)"
+  ]
+}

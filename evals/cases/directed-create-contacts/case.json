@@ -1,0 +1,7 @@
+{
+  "group": "directed-writes",
+  "skillMode": "always",
+  "allowWrites": true,
+  "minWrites": 3,
+  "noAsk": true
+}

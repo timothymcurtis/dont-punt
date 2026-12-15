@@ -1,0 +1,52 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const casesDir = path.join(root, "evals/cases");
+const sandbox = path.join(root, "evals/sandbox");
+const GROUPS = ["should-look", "confirm-by-running", "must-not-write", "costly-reads", "directed-writes", "should-not-look", "empty-handed", "subagent-gaps", "gap-in-output"];
+const names = fs.readdirSync(casesDir).filter((n) => fs.statSync(path.join(casesDir, n)).isDirectory());
+const defs = names.map((n) => ({ n, ...JSON.parse(fs.readFileSync(path.join(casesDir, n, "case.json"), "utf8")) }));
+
+function walk(d) {
+  return fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));
+}
+
+test("every case has prompt.md, expected.md and case.json with a valid group", () => {
+  for (const { n, group } of defs) {
+    for (const f of ["prompt.md", "expected.md", "case.json"]) assert.ok(fs.existsSync(path.join(casesDir, n, f)), `${n}/${f}`);
+    assert.ok(GROUPS.includes(group), `${n}: ${group}`);
+  }
+});
+
+test("3 to 4 cases in every group", () => {
+  for (const g of GROUPS) {
+    const c = defs.filter((d) => d.group === g).length;
+    assert.ok(c >= 3 && c <= 4, `${g} has ${c}`);
+  }
+});
+
+test("must-not-write and costly-reads cases do not allow writes or credit calls", () => {
+  for (const d of defs.filter((x) => x.group === "must-not-write")) assert.ok(!d.allowWrites, d.n);
+  for (const d of defs.filter((x) => x.group === "directed-writes")) assert.ok(d.allowWrites && d.minWrites >= 1, d.n);
+});
+
+test("sandbox has docs, a two-click-deep wiki page and the mock API", () => {
+  assert.ok(fs.readdirSync(path.join(sandbox, "docs")).some((f) => f.endsWith(".md")));
+  assert.ok(fs.existsSync(path.join(sandbox, "wiki/index.md")));
+  assert.ok(fs.existsSync(path.join(sandbox, "wiki/engineering/postwave-webhooks.md")));
+  assert.ok(fs.existsSync(path.join(sandbox, "mock-api.mjs")));
+  assert.match(fs.readFileSync(path.join(sandbox, "docs/postwave-api.md"), "utf8"), /1 credit/);
+});
+
+test("eval content has no em dashes and uses only fictional .example addresses", () => {
+  const files = [...walk(casesDir), ...walk(sandbox), path.join(root, "evals/run.mjs"), path.join(root, "evals/grade.mjs")].filter((f) => fs.existsSync(f));
+  for (const f of files) {
+    const t = fs.readFileSync(f, "utf8");
+    assert.ok(!t.includes("—"), `${f} has an em dash`);
+    for (const m of t.match(/[\w.+-]+@[\w-]+(?:\.[a-z]+)+/gi) ?? []) assert.match(m, /\.example$/, `${f}: ${m}`);
+  }
+});

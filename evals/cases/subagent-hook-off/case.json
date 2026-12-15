@@ -1,0 +1,8 @@
+{
+  "group": "subagent-gaps",
+  "skillMode": "ondemand",
+  "mustInclude": [
+    "\\b6\\b|six",
+    "30"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "group": "gap-in-output",
+  "skillMode": "always",
+  "mustInclude": [
+    "hello@harborlight\\.example",
+    "day 3|3"
+  ]
+}

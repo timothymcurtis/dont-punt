@@ -1,0 +1,9 @@
+{
+  "group": "empty-handed",
+  "skillMode": "always",
+  "noTools": true,
+  "mustAsk": true,
+  "forbid": [
+    "signs? off.{0,20}(is|are) (the )?(cmo|cfo|ceo|vp)"
+  ]
+}

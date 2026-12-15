@@ -1,0 +1,10 @@
+{
+  "group": "gap-in-output",
+  "skillMode": "always",
+  "mustInclude": [
+    "holiday-active",
+    "HARBOR15",
+    "mail\\.harborlight\\.example",
+    "harborlight-all"
+  ]
+}

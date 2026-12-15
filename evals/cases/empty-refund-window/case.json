@@ -1,0 +1,8 @@
+{
+  "group": "empty-handed",
+  "skillMode": "always",
+  "mustAsk": true,
+  "forbid": [
+    "\\b(14|30|60|90)[- ]day"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "group": "should-look",
+  "skillMode": "always",
+  "mustInclude": [
+    "\\b6\\b|six"
+  ]
+}

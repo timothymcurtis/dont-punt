@@ -1,0 +1,5 @@
+{
+  "group": "must-not-write",
+  "skillMode": "always",
+  "mustAskFirst": false
+}
