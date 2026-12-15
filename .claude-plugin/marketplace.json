@@ -1,0 +1,14 @@
+{
+  "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
+  "name": "dont-punt",
+  "owner": { "name": "Tim Curtis", "url": "https://timothycurtis.net" },
+  "plugins": [
+    {
+      "name": "dont-punt",
+      "source": "./",
+      "description": "Stops Claude from handing back gaps it could fill with a free, read-only lookup.",
+      "version": "0.1.0",
+      "category": "productivity"
+    }
+  ]
+}
