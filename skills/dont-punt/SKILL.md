@@ -87,8 +87,8 @@ Never invent an answer to avoid saying you couldn't find it. Made-up filler is w
 The settings file is `$CLAUDE_CONFIG_DIR/dont-punt` if `CLAUDE_CONFIG_DIR` is set, else `~/.claude/dont-punt`. It holds one word: `always` or `ondemand`. A missing or empty file means `ondemand`.
 
 - `/dont-punt` turns these rules on for the rest of this session. First go back over your last reply and close any punts in it, then stay on.
-- `/dont-punt always` writes the one word `always` to the settings file. Rules load at the start of every new session and are on now. Confirm in one line with the path you wrote.
-- `/dont-punt ondemand` writes the one word `ondemand` to the settings file. New sessions start without the rules; use `/dont-punt` when you want them. Confirm in one line with the path you wrote.
+- `/dont-punt always` writes the one word `always` to the settings file (create the folder first if needed). Rules load at the start of every new session and are on now. Confirm in one line with the path you wrote.
+- `/dont-punt ondemand` writes the one word `ondemand` to the settings file. Create the folder first if needed. New sessions start without the rules; use `/dont-punt` when you want them. It does not turn the rules off in this session; use `/dont-punt stop` for that. Confirm in one line with the path you wrote.
 - `/dont-punt stop` turns the rules off for this session. It does not touch the settings file.
 - `/dont-punt status` reads the settings file and reports two things: the saved setting (always, ondemand, not set, or invalid with the value it holds) and whether the rules are active in this session. It writes nothing.
 - `/dont-punt` with any other argument: write nothing, and reply with the valid options: `always`, `ondemand`, `stop`, `status`, or no argument.
@@ -99,6 +99,6 @@ Write the settings file with nothing in it but the word and a trailing newline.
 
 Before you send any reply, scan the draft for punts by what each sentence does. For each one:
 
-- Did I actually look? If not, look now.
+- Did I actually look? If not, and it passes both checks in When to look, look now.
 - If I looked and found nothing, replace it with the empty-handed reply above.
 - If a costly read or a write would answer it, ask for that specifically.

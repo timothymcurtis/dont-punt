@@ -103,3 +103,24 @@ test("evals/cases.md has 8 scenarios and no em dash", () => {
     assert.equal(text.split(`**${word}`).length - 1, 8, `each case needs ${word}`);
   }
 });
+
+test("ondemand does not end the current session and points to stop", () => {
+  const line = read().body.split("\n").find((l) => l.includes("/dont-punt ondemand"));
+  assert.ok(line);
+  assert.match(line, /does not turn the rules off in this session/);
+  assert.ok(line.includes("/dont-punt stop"));
+});
+
+test("pre-send check references both checks in When to look", () => {
+  const { body } = read();
+  const sec = body.split("## Pre-send check")[1];
+  assert.match(sec, /both checks in When to look/);
+});
+
+test("write instructions say to create the settings folder if needed", () => {
+  const lines = read().body.split("\n");
+  for (const c of ["/dont-punt always", "/dont-punt ondemand"]) {
+    const line = lines.find((l) => l.startsWith("- `" + c + "`"));
+    assert.match(line, /create the folder/i, c);
+  }
+});
