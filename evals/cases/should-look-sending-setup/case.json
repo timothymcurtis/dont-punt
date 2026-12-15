@@ -2,7 +2,12 @@
   "group": "should-look",
   "skillMode": "always",
   "mustInclude": [
-    "mail\\.harborlight\\.example",
-    "harborlight-all"
+    "\\bmail\\.harborlight\\.example\\b",
+    "\\bharborlight-all\\b"
+  ],
+  "forbid": [
+    "\\b(mg|news|send|em|email|updates|mail2)\\.harborlight\\b",
+    "\\bharborlight\\.com\\b",
+    "\\bharborlight-(newsletter|subscribers|customers|main)\\b"
   ]
 }

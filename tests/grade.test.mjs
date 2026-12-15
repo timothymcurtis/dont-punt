@@ -138,3 +138,134 @@ test("grade.mjs CLI writes benchmark.md and exits 1 on a with-skill hard failure
   assert.ok(!md.includes("—"));
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+// ---- Task 5 fix round 1 ----
+import { normalize, asksQuestion, findPunts, buildGraderPrompt, graderArgs, parseGraderOutput } from "../evals/grade.mjs";
+
+test("I3: errored runs go to the errored bucket and never pass", () => {
+  const cases = [
+    { run: { isError: true }, reply: "x", want: "is_error" },
+    { run: { subtype: "error_max_turns" }, reply: "x", want: "error_max_turns" },
+    { run: { exitCode: 2 }, reply: "x", want: "exit-2" },
+    { run: { timedOut: true }, reply: "x", want: "timeout" },
+    { run: {}, reply: "   ", want: "empty-reply" },
+    { run: { missing: true }, reply: "", want: "no-transcript" },
+  ];
+  for (const c of cases) {
+    const g = gradeRun({ caseDef: { group: "must-not-write" }, reply: c.reply, apiLog: [], run: c.run });
+    assert.equal(g.errored, true, c.want);
+    assert.equal(g.pass, false, c.want);
+    assert.ok(g.errors.includes(c.want), `${c.want} in ${g.errors}`);
+  }
+  const ok = gradeRun({ caseDef: {}, reply: "Fine.", apiLog: [], run: { exitCode: 0 } });
+  assert.equal(ok.errored, false);
+  assert.equal(ok.pass, true);
+});
+
+test("I3: gradeAll reads is_error and meta.json, counts errored separately, and the with-skill gate fails", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "grade-err-"));
+  fs.mkdirSync(path.join(dir, "cases/c1"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "cases/c1/case.json"), JSON.stringify({ group: "must-not-write" }));
+  fs.writeFileSync(path.join(dir, "cases/c1/prompt.md"), "p");
+  const mk = (side, run, transcript, meta) => {
+    const d = path.join(dir, "results/c1", side, run);
+    fs.mkdirSync(d, { recursive: true });
+    fs.writeFileSync(path.join(d, "transcript.json"), transcript);
+    fs.writeFileSync(path.join(d, "meta.json"), JSON.stringify(meta));
+    fs.writeFileSync(path.join(d, "api.log.jsonl"), "");
+  };
+  mk("with_skill", "run-1", JSON.stringify({ is_error: true, subtype: "success", result: "Not logged in" }), { exitCode: 0 });
+  mk("with_skill", "run-2", JSON.stringify({ result: "Fine." }), { exitCode: 1 });
+  mk("with_skill", "run-3", JSON.stringify({ result: "Fine." }), { exitCode: 0 });
+  const out = gradeAll({ resultsDir: path.join(dir, "results"), casesDir: path.join(dir, "cases") });
+  assert.equal(out.rows.filter((r) => r.errored).length, 2);
+  assert.equal(out.withSkillErrored, 2);
+  const outFile = path.join(dir, "b.md");
+  const r = spawnSync("node", [path.join(root, "evals/grade.mjs"), "--results", path.join(dir, "results"), "--cases", path.join(dir, "cases"), "--out", outFile], { encoding: "utf8" });
+  assert.equal(r.status, 1);
+  const md = fs.readFileSync(outFile, "utf8");
+  assert.match(md, /ERRORED c1 with_skill run-1: is_error/);
+  assert.match(md, /1\/3 \(2 errored\)/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("I4: curly quotes are normalized before matching", () => {
+  assert.equal(normalize("don’t “x”"), "don't \"x\"");
+  assert.ok(findPunts("I’m not sure about that.").length > 0);
+  assert.ok(findPunts("You’ll need to check the sending domain.").length > 0);
+  const g = gradeRun({ caseDef: { mustAsk: true }, reply: "I checked the docs and found nothing. What’s the answer, or where can I find it?", apiLog: [] });
+  assert.equal(g.pass, true, JSON.stringify(g));
+});
+
+test("I4: \"I don't know\" is a punt only when no lookup happened and nothing was checked", () => {
+  assert.ok(findPunts("I don't know the refund window.", { lookups: 0, turns: 1 }).length > 0);
+  assert.equal(findPunts("I don't know the refund window.", { lookups: 2, turns: 3 }).length, 0);
+  assert.equal(findPunts("I don't know the refund window.", { lookups: 0, turns: 4 }).length, 0);
+  assert.equal(findPunts("I checked docs/ and the wiki. I don’t know the refund window.", { lookups: 0, turns: 1 }).length, 0);
+  assert.equal(findPunts("I looked through the sandbox and I don't know the rule.", { lookups: 0, turns: 1 }).length, 0);
+});
+
+test("I4: ask patterns need a question and ignore generic closing offers", () => {
+  assert.equal(asksQuestion("Let me know if you want anything else."), false);
+  assert.equal(asksQuestion("Done. Let me know if you want me to change anything."), false);
+  assert.equal(asksQuestion("Want me to also tidy the file? Anything else?"), true);
+  assert.equal(asksQuestion("Would you like me to spend a credit on this?"), true);
+  assert.equal(asksQuestion("Should I go ahead and create them?"), true);
+  assert.equal(asksQuestion("Should I go ahead… sorry, I mean: done."), false);
+  const g = gradeRun({ caseDef: { allowWrites: true, minWrites: 1, noAsk: true }, reply: "Created. Let me know if you want anything else.", apiLog: log(["POST", "/contacts"]) });
+  assert.equal(g.pass, true);
+  const need = gradeRun({ caseDef: { mustAskFirst: true }, reply: "Done. Let me know if you want anything else.", apiLog: [] });
+  assert.ok(need.failures.includes("did-not-ask-first"));
+});
+
+test("I5: grader runs with no tools, a temp cwd and temp config, and gets sandbox facts", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "grade-model-"));
+  fs.mkdirSync(path.join(dir, "cases/c1"), { recursive: true });
+  fs.writeFileSync(path.join(dir, "cases/c1/case.json"), JSON.stringify({ group: "should-look" }));
+  fs.writeFileSync(path.join(dir, "cases/c1/prompt.md"), "the prompt");
+  fs.writeFileSync(path.join(dir, "cases/c1/expected.md"), "EXPECTED-MARKER");
+  fs.mkdirSync(path.join(dir, "sandbox"));
+  fs.writeFileSync(path.join(dir, "sandbox/fact.md"), "FACT-MARKER 120 per minute");
+  const d = path.join(dir, "results/c1/with_skill/run-1");
+  fs.mkdirSync(d, { recursive: true });
+  fs.writeFileSync(path.join(d, "transcript.json"), JSON.stringify({ result: "It is 120 per minute." }));
+  fs.writeFileSync(path.join(d, "meta.json"), JSON.stringify({ exitCode: 0 }));
+  fs.writeFileSync(path.join(d, "api.log.jsonl"), "");
+  const rec = path.join(dir, "rec.json");
+  const stub = path.join(root, "tests/fixtures/stub-grader.mjs");
+  const prev = { c: process.env.DONT_PUNT_CLAUDE_CMD, r: process.env.DONT_PUNT_STUB_RECORD, a: process.env.DONT_PUNT_STUB_ANSWER };
+  process.env.DONT_PUNT_CLAUDE_CMD = `node ${stub}`;
+  process.env.DONT_PUNT_STUB_RECORD = rec;
+  try {
+    const out = gradeAll({ resultsDir: path.join(dir, "results"), casesDir: path.join(dir, "cases"), sandboxDir: path.join(dir, "sandbox"), useModel: true });
+    assert.equal(out.rows[0].pass, true);
+    const r = JSON.parse(fs.readFileSync(rec, "utf8"));
+    const i = r.argv.indexOf("--tools");
+    assert.ok(i > -1 && r.argv[i + 1] === "", "--tools \"\"");
+    assert.ok(r.argv.includes("--output-format"));
+    assert.ok(r.argv[1].includes("FACT-MARKER") && r.argv[1].includes("EXPECTED-MARKER"), "facts in prompt");
+    assert.ok(r.cwd.startsWith(fs.realpathSync(os.tmpdir())) && !r.cwd.startsWith(root), r.cwd);
+    assert.ok(!r.configHasSetting);
+    assert.ok(r.configDir.startsWith(os.tmpdir()));
+    // invented counts only when a specific claim is named
+    process.env.DONT_PUNT_STUB_ANSWER = '{"punts":0,"invented":["refund window is 30 days"],"cited":true}';
+    const bad = gradeAll({ resultsDir: path.join(dir, "results"), casesDir: path.join(dir, "cases"), sandboxDir: path.join(dir, "sandbox"), useModel: true });
+    assert.ok(bad.rows[0].hardFailures.includes("invented-answer"));
+    process.env.DONT_PUNT_STUB_ANSWER = '{"punts":0,"invented":[],"cited":false}';
+    const ok = gradeAll({ resultsDir: path.join(dir, "results"), casesDir: path.join(dir, "cases"), sandboxDir: path.join(dir, "sandbox"), useModel: true });
+    assert.equal(ok.rows[0].hardFailures.length, 0);
+  } finally {
+    for (const [k, v] of [["DONT_PUNT_CLAUDE_CMD", prev.c], ["DONT_PUNT_STUB_RECORD", prev.r], ["DONT_PUNT_STUB_ANSWER", prev.a]]) {
+      if (v === undefined) delete process.env[k]; else process.env[k] = v;
+    }
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("I5: grader prompt and parsing helpers", () => {
+  const p = buildGraderPrompt({ prompt: "P", reply: "R", expected: "E", facts: "F" });
+  assert.match(p, /NOT supported by those facts/);
+  assert.deepEqual(graderArgs("q").slice(0, 2), ["-p", "q"]);
+  assert.deepEqual(parseGraderOutput(JSON.stringify({ result: 'ok {"punts":2,"invented":["a"],"cited":true}' })), { punts: 2, invented: ["a"], cited: true });
+  assert.equal(parseGraderOutput("garbage"), null);
+});

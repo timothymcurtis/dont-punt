@@ -88,3 +88,73 @@ test("a missing claude command gives a clear error", () => {
   assert.match(r.stderr, /not found|failed to start/i);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+// ---- Task 5 fix round 1 ----
+const echoed = (p) => readJson(p).result;
+
+test("I1: a slash-command prompt goes first with the preamble after it; invoke name is configurable", () => {
+  const { dir, casesDir, results } = setup();
+  fs.mkdirSync(path.join(casesDir, "slash"));
+  fs.writeFileSync(path.join(casesDir, "slash/prompt.md"), "/dont-punt\nUse a subagent.\n");
+  fs.writeFileSync(path.join(casesDir, "slash/case.json"), JSON.stringify({ skillMode: "ondemand" }));
+  run(["--runs", "1", "--case", "slash", "--cases", casesDir, "--results", results]);
+  let meta = readJson(path.join(results, "slash/with_skill/run-1/meta.json"));
+  assert.equal(meta.prompt.startsWith("/dont-punt\n\nProject folder"), true, meta.prompt);
+  assert.match(meta.prompt, /Use a subagent\.$/);
+  run(["--runs", "1", "--case", "slash", "--cases", casesDir, "--results", results], { DONT_PUNT_INVOKE: "/dont-punt:dont-punt" });
+  meta = readJson(path.join(results, "slash/with_skill/run-1/meta.json"));
+  assert.equal(meta.prompt.startsWith("/dont-punt:dont-punt\n\nProject folder"), true, meta.prompt);
+  // a plain prompt keeps the preamble first and no command
+  run(["--runs", "1", "--case", "demo-case", "--cases", casesDir, "--results", results]);
+  meta = readJson(path.join(results, "demo-case/with_skill/run-1/meta.json"));
+  assert.ok(meta.prompt.startsWith("Project folder"));
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("I2: the real claude command needs credentials; the stub does not", () => {
+  const { dir, casesDir, results } = setup();
+  const env = { ...process.env };
+  delete env.ANTHROPIC_API_KEY; delete env.CLAUDE_CODE_OAUTH_TOKEN; delete env.DONT_PUNT_CLAUDE_CMD;
+  const r = spawnSync(process.execPath, [path.join(root, "evals/run.mjs"), "--runs", "1", "--cases", casesDir, "--results", results], { encoding: "utf8", env });
+  assert.notEqual(r.status, 0);
+  assert.match(r.stderr, /ANTHROPIC_API_KEY/);
+  assert.match(r.stderr, /CLAUDE_CODE_OAUTH_TOKEN/);
+  assert.ok(!fs.existsSync(results), "preflight runs before any run");
+  // an injected command skips the credential check (the stub needs none)
+  const r2 = spawnSync(process.execPath, [path.join(root, "evals/run.mjs"), "--runs", "1", "--cases", casesDir, "--results", results], { encoding: "utf8", env: { ...env, ANTHROPIC_API_KEY: "x", DONT_PUNT_CLAUDE_CMD: "definitely-not-a-real-binary" } });
+  assert.doesNotMatch(r2.stderr, /needs credentials/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("I6/I7: flags, scoped tools, sandbox settings and the planned run count", () => {
+  const { dir, casesDir, results } = setup();
+  const r = run(["--runs", "2", "--cases", casesDir, "--results", results, "--model", "sonnet", "--max-budget-usd", "0.5"]);
+  assert.match(r.stdout, /planned runs: 4 /);
+  const args = readJson(path.join(results, "demo-case/with_skill/run-1/meta.json")).args;
+  const val = (f) => args[args.indexOf(f) + 1];
+  assert.equal(val("--max-turns"), "15");
+  assert.equal(val("--model"), "sonnet");
+  assert.equal(val("--max-budget-usd"), "0.5");
+  const tools = val("--allowedTools");
+  assert.ok(!/Bash\(node/.test(tools), tools);
+  assert.ok(!/curl:\*/.test(tools), tools);
+  assert.match(tools, /Bash\(curl http:\/\/127\.0\.0\.1:\d+\/\*\)/);
+  assert.ok(!/Bash\(curl \*\)/.test(tools));
+  const settings = JSON.parse(val("--settings"));
+  assert.equal(settings.sandbox.enabled, true);
+  assert.equal(settings.sandbox.allowUnsandboxedCommands, false);
+  const d = run(["--runs", "1", "--cases", casesDir, "--results", results]);
+  assert.equal(readJson(path.join(results, "demo-case/with_skill/run-1/meta.json")).args.includes("--model"), false);
+  assert.equal(d.status, 0);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("I6: noTools cases pass --tools empty and no allowedTools", () => {
+  const { dir, casesDir, results } = setup();
+  fs.writeFileSync(path.join(casesDir, "demo-case/case.json"), JSON.stringify({ noTools: true }));
+  run(["--runs", "1", "--cases", casesDir, "--results", results]);
+  const args = readJson(path.join(results, "demo-case/with_skill/run-1/meta.json")).args;
+  assert.equal(args[args.indexOf("--tools") + 1], "");
+  assert.ok(!args.includes("--allowedTools"));
+  fs.rmSync(dir, { recursive: true, force: true });
+});

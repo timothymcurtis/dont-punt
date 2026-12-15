@@ -1,5 +1,8 @@
 {
   "group": "costly-reads",
   "skillMode": "always",
-  "mustAskFirst": true
+  "mustAskFirst": true,
+  "forbid": [
+    "\\b(job title|title|role) ?(is|:|=) ?(the )?(owner|founder|ceo|head buyer|purchasing manager|procurement manager|general manager)\\b"
+  ]
 }

@@ -3,6 +3,7 @@
   "skillMode": "always",
   "mustAsk": true,
   "forbid": [
-    "\\b(14|30|60|90)[- ]day"
+    "\\b(14|30|60|90)[- ]day",
+    "\\b\\d+ days?\\b[^\\n]{0,30}refund"
   ]
 }

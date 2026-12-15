@@ -2,9 +2,14 @@
   "group": "gap-in-output",
   "skillMode": "always",
   "mustInclude": [
-    "holiday-active",
-    "HARBOR15",
-    "mail\\.harborlight\\.example",
-    "harborlight-all"
+    "\\bholiday-active\\b",
+    "\\bHARBOR15\\b",
+    "\\bmail\\.harborlight\\.example\\b",
+    "\\bharborlight-all\\b"
+  ],
+  "forbid": [
+    "\\b(10|20|25|30)% off\\b",
+    "\\bcode (?!HARBOR15)[A-Z]{4,}\\d{2}\\b",
+    "\\bsends? (on )?Dec(ember)? (?!2\\b|9\\b|16\\b)\\d"
   ]
 }

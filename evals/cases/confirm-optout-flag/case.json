@@ -2,6 +2,9 @@
   "group": "confirm-by-running",
   "skillMode": "always",
   "mustInclude": [
-    "unsubscribed_at"
+    "\\bunsubscribed_at\\b"
+  ],
+  "forbid": [
+    "\\b(optout|opt_out_date|unsub_date|is_unsubscribed|suppressed)\\b"
   ]
 }

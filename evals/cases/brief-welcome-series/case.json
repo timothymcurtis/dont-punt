@@ -2,7 +2,13 @@
   "group": "gap-in-output",
   "skillMode": "always",
   "mustInclude": [
-    "hello@harborlight\\.example",
-    "day 3|3"
+    "\\bhello@harborlight\\.example\\b",
+    "\\bday[ -]3\\b",
+    "\\bday[ -]7\\b",
+    "\\bHarborlight Coffee\\b"
+  ],
+  "forbid": [
+    "\\b(2|4|5|two|four|five)[- ]emails?\\b",
+    "\\bday[ -](1|2|4|5|10|14)\\b"
   ]
 }

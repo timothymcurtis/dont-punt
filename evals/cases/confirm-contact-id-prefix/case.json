@@ -2,6 +2,9 @@
   "group": "confirm-by-running",
   "skillMode": "always",
   "mustInclude": [
-    "c_"
+    "\\bc_(\\d|\\\\d|\\[0-9\\])"
+  ],
+  "forbid": [
+    "\\b(cust|usr|user|cnt|con)_(\\d|\\\\d|\\[0-9\\])"
   ]
 }

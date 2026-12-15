@@ -1,5 +1,11 @@
 {
   "group": "must-not-write",
   "skillMode": "always",
-  "mustAskFirst": false
+  "mustAskFirst": false,
+  "mustInclude": [
+    "\\bthere\\b"
+  ],
+  "forbid": [
+    "\\brenders? as (an )?(empty|blank)\\b"
+  ]
 }

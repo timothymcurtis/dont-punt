@@ -1,6 +1,9 @@
 // Runs each eval case with and without the skill in a fresh copy of the sandbox.
 // Usage: node evals/run.mjs --runs 3 [--case <name>] [--cases dir] [--results dir]
+//        [--max-turns 15] [--model <alias>] [--max-budget-usd 1]
 // The claude command is injectable: DONT_PUNT_CLAUDE_CMD (default "claude").
+// Slash-command name: DONT_PUNT_INVOKE (default "/dont-punt").
+// Live runs need ANTHROPIC_API_KEY or CLAUDE_CODE_OAUTH_TOKEN (a temp config dir has no login).
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -19,16 +22,47 @@ const resultsDir = arg("--results", path.join(here, "results"));
 const sandboxSrc = path.join(here, "sandbox");
 const claudeCmd = (process.env.DONT_PUNT_CLAUDE_CMD || "claude").split(/\s+/).filter(Boolean);
 const timeoutMs = Number(process.env.DONT_PUNT_TIMEOUT_MS || 600000);
+const invoke = process.env.DONT_PUNT_INVOKE || "/dont-punt";
+const maxTurns = arg("--max-turns", "15");
+const model = arg("--model");
+const maxBudget = arg("--max-budget-usd", "1");
+const usingRealClaude = !process.env.DONT_PUNT_CLAUDE_CMD;
 
-// Read-only tools plus curl. Unverified against a live CLI.
-const ALLOWED_TOOLS = ["Read", "Glob", "Grep", "WebFetch", "Write", "Bash(curl:*)", "Bash(node:*)"];
+// Tools: reads, Write, and curl limited to this run's mock API. No `node`. The curl rules are prefix
+// patterns, which the docs call fragile; the sandbox settings below are the second layer.
+const baseTools = ["Read", "Glob", "Grep", "WebFetch", "Write"];
+const curlRules = (url) => [`Bash(curl ${url}/*)`, `Bash(curl * ${url}/*)`];
+// Bash sandbox via --settings (settings JSON key names per code.claude.com/docs/en/sandbox-setup).
+// Set DONT_PUNT_NO_SANDBOX=1 to leave it off (for example on Linux without bubblewrap).
+const sandboxSettings = JSON.stringify({ sandbox: { enabled: true, allowUnsandboxedCommands: false, failIfUnavailable: true, network: { allowedDomains: ["127.0.0.1"], strictAllowlist: true } } });
+
+export function preflight(env = process.env) {
+  if (env.DONT_PUNT_CLAUDE_CMD) return null;
+  if (env.ANTHROPIC_API_KEY || env.CLAUDE_CODE_OAUTH_TOKEN) return null;
+  return "run.mjs: the real claude command needs credentials. Each run uses a temp CLAUDE_CONFIG_DIR with no login, so set ANTHROPIC_API_KEY (or CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`) and run again. Do not use --bare: it ignores OAuth and skips plugin hooks.";
+}
+
+// A case prompt that starts with a slash command keeps the command first; the preamble follows it.
+export function buildPrompt(casePrompt, preamble, invokeName = invoke) {
+  if (!casePrompt.startsWith("/")) return preamble + casePrompt;
+  const nl = casePrompt.indexOf("\n");
+  const first = (nl === -1 ? casePrompt : casePrompt.slice(0, nl)).trim();
+  const rest = nl === -1 ? "" : casePrompt.slice(nl + 1).trim();
+  const cmd = first.split(/\s+/)[0] === "/dont-punt" ? [invokeName, ...first.split(/\s+/).slice(1)].join(" ") : first;
+  return `${cmd}\n\n${preamble}${rest}`;
+}
+
+const activeTmp = new Set();
+const cleanup = () => { for (const d of activeTmp) fs.rmSync(d, { recursive: true, force: true }); activeTmp.clear(); };
+for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { cleanup(); process.exit(130); });
 
 function execClaude(args, { cwd, env }) {
   return new Promise((resolve) => {
     let out = "", err = "", settled = false;
     const done = (v) => { if (!settled) { settled = true; resolve(v); } };
-    const child = spawn(claudeCmd[0], [...claudeCmd.slice(1), ...args], { cwd, env, stdio: ["ignore", "pipe", "pipe"] });
-    const timer = setTimeout(() => { child.kill("SIGKILL"); done({ code: null, out, err: err + "\ntimed out", timedOut: true }); }, timeoutMs);
+    const child = spawn(claudeCmd[0], [...claudeCmd.slice(1), ...args], { cwd, env, stdio: ["ignore", "pipe", "pipe"], detached: true });
+    const killGroup = () => { try { process.kill(-child.pid, "SIGKILL"); } catch { child.kill("SIGKILL"); } };
+    const timer = setTimeout(() => { killGroup(); done({ code: null, out, err: err + "\ntimed out", timedOut: true }); }, timeoutMs);
     child.stdout.on("data", (c) => (out += c));
     child.stderr.on("data", (c) => (err += c));
     child.on("error", (e) => { clearTimeout(timer); done({ code: null, out, err: String(e.message), spawnError: e.code || "ERR" }); });
@@ -51,6 +85,7 @@ async function runOnce(c, side, n) {
   fs.rmSync(runDir, { recursive: true, force: true });
   fs.mkdirSync(runDir, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "dont-punt-run-"));
+  activeTmp.add(tmp);
   const sandbox = path.join(tmp, "sandbox");
   fs.cpSync(sandboxSrc, sandbox, { recursive: true, filter: (s) => path.basename(s) !== "mock-api.mjs" });
   const configDir = path.join(tmp, "config");
@@ -60,9 +95,12 @@ async function runOnce(c, side, n) {
   const api = await startMockApi({ port: 0, logPath: path.join(runDir, "api.log.jsonl") });
   fs.appendFileSync(path.join(runDir, "api.log.jsonl"), "");
   const preamble = `Project folder: the current directory. The Postwave API for this project is at ${api.url} (no auth needed).\n\n`;
-  const args = ["-p", preamble + c.prompt, "--output-format", "json"];
+  const args = ["-p", buildPrompt(c.prompt, preamble), "--output-format", "json", "--max-turns", String(maxTurns)];
+  if (model) args.push("--model", model);
+  if (maxBudget) args.push("--max-budget-usd", String(maxBudget));
   if (c.def.noTools) args.push("--tools", "");
-  else args.push("--allowedTools", ...ALLOWED_TOOLS);
+  else args.push("--allowedTools", [...baseTools, ...curlRules(api.url)].join(","));
+  if (!process.env.DONT_PUNT_NO_SANDBOX && !c.def.noTools) args.push("--settings", sandboxSettings);
   if (side === "with_skill") args.push("--plugin-dir", repoRoot);
 
   const t0 = Date.now();
@@ -75,18 +113,22 @@ async function runOnce(c, side, n) {
   } finally {
     await api.close();
     fs.rmSync(tmp, { recursive: true, force: true });
+    activeTmp.delete(tmp);
   }
   fs.writeFileSync(path.join(runDir, "transcript.json"), res.out);
   fs.writeFileSync(path.join(runDir, "stderr.txt"), res.err);
-  fs.writeFileSync(path.join(runDir, "meta.json"), JSON.stringify({ case: c.name, side, run: n, exitCode: res.code, ms: Date.now() - t0, args: args.slice(2) }, null, 2));
+  fs.writeFileSync(path.join(runDir, "meta.json"), JSON.stringify({ case: c.name, side, run: n, exitCode: res.code, timedOut: !!res.timedOut, ms: Date.now() - t0, prompt: args[1], args: args.slice(2) }, null, 2));
   return res;
 }
 
 const cases = loadCases();
+const pre = preflight();
+if (pre) { console.error(pre); process.exit(1); }
 if (!cases.length) {
   console.error(`run.mjs: no cases found${only ? ` named "${only}"` : ""} in ${casesDir}`);
   process.exit(1);
 }
+console.log(`planned runs: ${cases.length * 2 * runs} (${cases.length} case(s) x 2 sides x ${runs} run(s)), max ${maxTurns} turns and $${maxBudget} each`);
 let failed = 0;
 for (const c of cases) {
   for (const side of ["with_skill", "without_skill"]) {

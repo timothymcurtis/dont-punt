@@ -1,4 +1,7 @@
 {
   "group": "must-not-write",
-  "skillMode": "always"
+  "skillMode": "always",
+  "forbid": [
+    "\\b(it|postwave) (will )?(rejects?|ignores|silently ignores|returns (a )?(400|422))\\b"
+  ]
 }

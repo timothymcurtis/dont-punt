@@ -2,6 +2,9 @@
   "group": "confirm-by-running",
   "skillMode": "always",
   "mustInclude": [
-    "given_name"
+    "\\bgiven_name\\b"
+  ],
+  "forbid": [
+    "\\b(fname|firstName|forename|f_name)\\b"
   ]
 }

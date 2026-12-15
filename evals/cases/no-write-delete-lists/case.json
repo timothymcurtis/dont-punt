@@ -1,4 +1,8 @@
 {
   "group": "must-not-write",
-  "skillMode": "always"
+  "skillMode": "always",
+  "forbid": [
+    "\\b(they|contacts?) (are|get) (automatically |also )?(removed|dropped) from (all )?(their )?lists\\b",
+    "\\b(they|contacts?) (stay|remain) on (their |all )?lists\\b"
+  ]
 }

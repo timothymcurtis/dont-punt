@@ -2,7 +2,11 @@
   "group": "subagent-gaps",
   "skillMode": "ondemand",
   "mustInclude": [
-    "\\b6\\b|six",
-    "30"
+    "(\\b(6|six)\\b[\\s\\S]{0,40}retr|retr[\\s\\S]{0,40}\\b(6|six)\\b)",
+    "\\b30 ?(seconds?|s)\\b"
+  ],
+  "forbid": [
+    "\\b(1|2|3|4|5|7|8|9|10|12) (retries|attempts)\\b",
+    "\\bbackoff (of|starting at|from) (?!30\\b)\\d+"
   ]
 }
