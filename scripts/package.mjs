@@ -1,0 +1,24 @@
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const dist = path.join(root, "dist");
+const out = path.join(dist, "dont-punt.zip");
+
+const stage = fs.mkdtempSync(path.join(os.tmpdir(), "dont-punt-"));
+try {
+  fs.mkdirSync(path.join(stage, "dont-punt"));
+  fs.copyFileSync(
+    path.join(root, "skills", "dont-punt", "SKILL.md"),
+    path.join(stage, "dont-punt", "SKILL.md"),
+  );
+  fs.mkdirSync(dist, { recursive: true });
+  fs.rmSync(out, { force: true });
+  execFileSync("zip", ["-X", "-D", "-q", "-r", out, "dont-punt"], { cwd: stage });
+  console.log(`wrote ${path.relative(root, out)}`);
+} finally {
+  fs.rmSync(stage, { recursive: true, force: true });
+}

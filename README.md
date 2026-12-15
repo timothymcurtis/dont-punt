@@ -1,0 +1,90 @@
+# dont-punt
+
+Stops Claude from handing you gaps it could close with a free, read-only lookup.
+
+## Install
+
+Paste this into Claude Code:
+
+> Install the dont-punt plugin from timothymcurtis/dont-punt
+
+Or run the two commands:
+
+```
+claude plugin marketplace add timothymcurtis/dont-punt
+claude plugin install dont-punt@dont-punt
+```
+
+Other routes:
+
+- Any agent that supports skills: `npx skills add timothymcurtis/dont-punt` (skill only, no hook, needs Node 22.20+).
+- Claude.ai: upload `dont-punt.zip` from the [latest release](https://github.com/timothymcurtis/dont-punt/releases/latest) in Claude.ai's Skills settings.
+
+Full steps, update and uninstall are in [INSTALL.md](INSTALL.md).
+
+## What it does
+
+When Claude is about to write "I don't know," "TBD" or "check with your team," it checks first. It searches, reads your docs and files, and makes read-only calls. Then it answers and names the source. If it finds nothing, it says what it checked and asks you once.
+
+It never writes to your systems or spends credits without asking.
+
+## Before / After
+
+You ask: "How many recipients can one Postwave batch send take? Put it in the plan." (Postwave is a made-up email platform.)
+
+Before:
+
+> Batch limits vary, so check Postwave's API docs and update the plan.
+
+After:
+
+> Batch sends cap at 500 recipients per call (Postwave API reference, Messages > Batch). The plan now says 500.
+
+## The rules
+
+1. Look first when a free, read-only route exists and it saves you a turn.
+2. Cite the source in one line.
+3. Ask before anything that costs credits.
+4. Ask before any write, send or delete. Once you say "build it," the writes it needs are covered.
+5. Found nothing? Say so once, name what you checked, ask for the answer.
+6. Never invent an answer.
+
+## Always on
+
+In Claude Code, run:
+
+```
+/dont-punt always
+```
+
+The rules then load at the start of every session. Switch back with `/dont-punt ondemand`.
+
+Other commands: `/dont-punt` (on for this session), `/dont-punt stop` (off for this session), `/dont-punt status` (show the saved setting).
+
+In Claude.ai and other tools, paste this block into your standing instructions (Claude.ai: Settings > Profile preferences, or a project's instructions; elsewhere: `CLAUDE.md`, `AGENTS.md`, `GEMINI.md`). In Claude.ai most people will type `/dont-punt` themselves, because the skill may not load on its own.
+
+````markdown
+## dont-punt
+
+Don't hand me a gap you could close yourself. If a free, read-only lookup can answer it, do the lookup, then answer and say where it came from. Ask only after you've checked.
+
+- A punt is any spot where your reply hands a gap or task back to me: "I don't know," "TBD," "check with your team," "depends on your setup," "run this to see."
+- Look first when there is a free route (web search, docs, connected wikis and drives, local files, read-only API calls) and closing the gap saves me a turn. Stop after about 5 lookups on one gap.
+- Give each finding in one line with its source. No raw dumps.
+- Ask before anything that spends credits or could hit a production rate limit.
+- Ask before you create, change, delete or send anything in my systems. Once I tell you to build something, that covers the writes it needs.
+- If you looked and found nothing, or have no tools, say so once: what you checked, then "What's the answer, or where can I find it?" Never invent an answer. Don't loop.
+- Before you send, scan your draft for punts and fix them.
+````
+
+## How it compares
+
+Anthropic's [skill authoring guide](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) tells authors "solve, don't punt." This skill holds Claude to the same rule.
+
+The closest skill is `no-obvious-questions` in [agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills). It filters questions. dont-punt also catches gaps written into the output and draws a write line.
+
+## License
+
+MIT, copyright Tim Curtis.
+
+Made by Tim Curtis: [timothycurtis.net](https://timothycurtis.net) and [LinkedIn](https://linkedin.com/in/timothymcurtis).
