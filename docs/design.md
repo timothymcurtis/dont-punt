@@ -73,12 +73,12 @@ Claude often stops short of an answer it could have found. It writes "I don't kn
 - Read freely; local scratch files OK; no writes to his systems without permission.
 - Fallback when nothing is found: say so and ask.
 - Strict write guard is v1.1, not a launch blocker.
-- Repo: its own repo (timothymcurtis/dont-punt), shipped first. The wider collection is timothymcurtis/skills, with templates in skills/templates (settled in the layout thread).
+- Repo: its own repo (timothymcurtis/dont-punt), shipped first. The wider collection is timothymcurtis/skills, with templates in skills/templates.
 - MIT license. Sample data only. Links: timothycurtis.net, linkedin.com/in/timothymcurtis.
 
 ## v1.1 (not in this build)
 
-v2 idea (Tim): an allowlist of credit-spending tools that may run without asking.
+v2 idea: an allowlist of credit-spending tools that may run without asking.
 
 
 Strict write guard for Claude Code: a `strict` setting in the same settings file turns on a `PreToolUse` hook that stops write-type tool calls until the user approves. Off by default. Hard part: telling reads from writes in Bash/curl and MCP tools.

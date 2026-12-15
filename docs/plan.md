@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Build location: `~/skills/dont-punt` on Tim's Mac (/Users/tim/skills). All files, tests and commits happen there.
+- Build location: `~/skills/dont-punt`. All files, tests and commits happen there.
 - Repo: `timothymcurtis/dont-punt`. License MIT, copyright "Tim Curtis". Author links: https://timothycurtis.net and https://linkedin.com/in/timothymcurtis.
 - Claude.ai install route: a `dont-punt.zip` in the skill upload format (folder `dont-punt/` containing `SKILL.md`), attached to each GitHub release and linked from the README. Built by `scripts/package.mjs`. In chat, most people will call `/dont-punt` themselves. Self-loading is unproven (trigger tests in the testing plan measure it); the paste-in block for preferences stays the documented always-on route in chat.
 - Second install route: `npx skills add timothymcurtis/dont-punt` via vercel-labs/skills (needs Node 22.20+). Installs the skill file only, no hook; always-on there = paste-in block. Keep `skills/dont-punt/SKILL.md` at that path so it works.
