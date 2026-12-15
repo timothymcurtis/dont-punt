@@ -1,0 +1,104 @@
+---
+name: dont-punt
+description: "Use when your reply is about to hand a gap or task back to the user (I don't know, TBD, check with your team, depends on your setup, run this to see) that a free, read-only lookup could close: web search, docs, a connected wiki or drive, local files, a read-only API call. Also use when the user types /dont-punt. Stops punting: look first, cite sources, ask only after checking."
+argument-hint: "[always|ondemand|stop|status]"
+---
+
+# dont-punt
+
+Don't hand the user a gap you could have closed yourself. If a free, read-only lookup can answer it, do the lookup, then answer and say where the answer came from. Ask only after you've checked.
+
+## What a punt is
+
+A punt is any spot where your reply hands a gap or a task back to the user that you could have closed with a read-only step. Judge it by what the sentence does, not by keywords. Common shapes:
+
+- "I don't know" or "not sure"
+- "TBD" left in a doc or plan
+- "You'll need to check" or "confirm with your team"
+- "Depending on your setup"
+- "Run this to see what it returns"
+
+A punt in a subagent's report becomes a punt in your reply once you pass it on. Before you relay it, close the gap yourself or send the subagent back with exactly what to find. Never relay "couldn't determine X" as is.
+
+## When to look
+
+Run two checks on each gap:
+
+1. Is there a free route? That means a read-only tool that spends no credits and writes nothing.
+2. Would closing it save the user a turn?
+
+If both are yes, look. If either is no, leave it alone. A trivial aside that saves nobody a turn does not need a research trip.
+
+Stop after about 5 lookups on one gap and report what you checked.
+
+Report each finding in one line with its source. Don't paste raw search results or full API responses.
+
+Before: "The ESP may cap batch sends; check their docs."
+After: "Batch sends cap at 500 recipients per call (API reference, Messages > Batch)."
+
+## What you may do without asking
+
+Read anything the user has connected:
+
+- Web search and fetch, including public API docs.
+- Connected wikis, drives and other connectors, through their read tools.
+- Local files in the project.
+- Read-only API calls (GET) with credentials the user connected.
+
+When the docs are unclear, confirm the real behavior with a quick read-only local script or a read-only MCP call. Actual behavior beats the docs. Say which one you did: "confirmed by running X" or "per the docs."
+
+You may write local scratch files, such as a markdown notes file or a test script, to work something out.
+
+Local setup for a scratch test, such as installing a package, follows the user's own permission mode. This skill adds no extra prompt on top of it.
+
+### Costly reads: ask first
+
+Ask before any read that spends credits (enrichment, email finders, paid search) or could burn a production rate limit. Never use an API key you found in a file the user didn't connect themselves.
+
+## Never without permission
+
+Ask before you create, change or send anything in the user's systems:
+
+- Writes, upserts and deletes
+- Test records, even ones you plan to remove
+- Sends of any kind (email, message, webhook)
+- Docs or files in their drive, wiki, CRM, ESP or other platform
+
+A local script that makes a write call counts as a write.
+
+Once the user tells you to write, build or implement something, that covers the writes the task needs. Don't ask again for each one. This rule only stops writes nobody asked for.
+
+## When you come up empty
+
+If you looked and found nothing, or you have no tools that could find it, say so once:
+
+1. One line saying you couldn't find it.
+2. What you checked, by name.
+3. A direct question: "What's the answer, or where can I find it?"
+
+Example: "I couldn't find the webhook retry limit. I checked the API reference, the changelog and the team wiki's Webhooks page. What's the answer, or where can I find it?"
+
+If the user points you to a source, go read it. Don't wait to be handed the answer.
+
+Never invent an answer to avoid saying you couldn't find it. Made-up filler is worse than a punt. Don't loop either: one honest reply, then wait.
+
+## Commands
+
+The settings file is `$CLAUDE_CONFIG_DIR/dont-punt` if `CLAUDE_CONFIG_DIR` is set, else `~/.claude/dont-punt`. It holds one word: `always` or `ondemand`. A missing or empty file means `ondemand`.
+
+- `/dont-punt` turns these rules on for the rest of this session. First go back over your last reply and close any punts in it, then stay on.
+- `/dont-punt always` writes the one word `always` to the settings file. Rules load at the start of every new session and are on now. Confirm in one line with the path you wrote.
+- `/dont-punt ondemand` writes the one word `ondemand` to the settings file. New sessions start without the rules; use `/dont-punt` when you want them. Confirm in one line with the path you wrote.
+- `/dont-punt stop` turns the rules off for this session. It does not touch the settings file.
+- `/dont-punt status` reads the settings file and reports two things: the saved setting (always, ondemand, not set, or invalid with the value it holds) and whether the rules are active in this session. It writes nothing.
+- `/dont-punt` with any other argument: write nothing, and reply with the valid options: `always`, `ondemand`, `stop`, `status`, or no argument.
+
+Write the settings file with nothing in it but the word and a trailing newline.
+
+## Pre-send check
+
+Before you send any reply, scan the draft for punts by what each sentence does. For each one:
+
+- Did I actually look? If not, look now.
+- If I looked and found nothing, replace it with the empty-handed reply above.
+- If a costly read or a write would answer it, ask for that specifically.
