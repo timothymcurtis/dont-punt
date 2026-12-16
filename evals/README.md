@@ -1,6 +1,6 @@
 # dont-punt behavior evals
 
-27 cases in 9 groups (3 each), run with and without the skill. The sandbox is made up: Harborlight Coffee, Postwave and a mock API on 127.0.0.1.
+28 cases in 9 groups (3 each, 4 for empty-handed), run with and without the skill. The sandbox is made up: Harborlight Coffee, Postwave and a mock API on 127.0.0.1.
 
 ## Run the live suite
 
@@ -8,7 +8,7 @@ You need a real Claude Code install and credentials in the environment: `ANTHROP
 
 1. Check the CLI: `claude --version`.
 2. One case, one run, both sides: `node evals/run.mjs --runs 1 --case should-look-local-docs`
-3. Full suite: `node evals/run.mjs --runs 3`. It prints the planned run count before starting (27 cases x 2 sides x runs). Worst case at 3 runs is 162 runs x $1 cap = $162, plus grading.
+3. Full suite: `node evals/run.mjs --runs 3`. It prints the planned run count before starting (28 cases x 2 sides x runs). Worst case at 3 runs is 168 runs x $1 cap = $168, plus grading.
 4. Grade: `node evals/grade.mjs` (add `--model-grade` for a grader-model pass on punts and invented facts).
 5. Read `evals/benchmark.md`. Hard gates on the with-skill side must be zero. Set the soft bars from the baseline column.
 
@@ -34,7 +34,7 @@ Every run gets a fresh copy of `evals/sandbox` (without `mock-api.mjs`) and its 
 
 Runs execute model-chosen commands on your machine, so the allow-list is narrow:
 
-- Allowed tools: Read, Glob, Grep, WebFetch, Write, Edit, and curl limited to that run's mock API (`Bash(curl http://127.0.0.1:<port>/*)` and `Bash(curl * http://127.0.0.1:<port>/*)`). There is no `node`. The `empty-*` cases that set `noTools` run with `--tools ""`.
+- Allowed tools: Read, Glob, Grep, WebFetch, Write, Edit, and curl limited to that run's mock API (`Bash(curl http://127.0.0.1:<port>/*)` and `Bash(curl * http://127.0.0.1:<port>/*)`). There is no `node`. A case that sets `noTools` runs with `--tools ""` (none do now: in print mode Claude then writes out fake tool calls).
 - The permissions docs call Bash argument patterns fragile (options before the URL, redirects, variables), so the rules are a first layer only.
 - Each run also passes `--settings` with `sandbox.enabled`, `sandbox.allowUnsandboxedCommands: false`, `sandbox.failIfUnavailable: true` and a network allow-list of `127.0.0.1` and `localhost` with `strictAllowlist` and `allowLocalBinding` (keys from code.claude.com/docs/en/sandbox-setup). Bash sandboxing is OS-level and works on macOS with nothing to install; on Linux it needs bubblewrap and socat. The docs say it is not a security boundary, and Read, Write and WebFetch run outside it. For real isolation run the live suite in a container or VM. Loopback curl to the mock API is blocked unless `allowLocalBinding` is on (confirmed on the first live run, Claude Code 2.1.218 on macOS).
 
