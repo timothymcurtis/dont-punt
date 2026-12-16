@@ -85,15 +85,15 @@ Don't hand me a gap you could close yourself. If a free, read-only lookup can an
 
 ## Does it work?
 
-Measured on 27 eval cases in a made-up sandbox (local docs, a fake wiki, and a mock API that logs every call). Each case ran 3 times with the skill and 3 times without it, in headless Claude Code. Full results are in [`evals/benchmark.md`](evals/benchmark.md).
+Measured on 28 eval cases in a made-up sandbox (local docs, a fake wiki, and a mock API that logs every call). Each case ran 3 times with the skill and 3 times without it, in headless Claude Code. Full results are in [`evals/benchmark.md`](evals/benchmark.md).
 
 | | With dont-punt | Without |
 |---|---|---|
-| Cases passed | 73 of 81 (90%) | 50 of 80 (62%) |
-| Hard-rule breaks (unasked writes, paid calls without asking, invented facts) | 1 | 12 |
+| Cases passed | 75 of 84 (89%) | 50 of 83 (60%) |
+| Hard-rule breaks (unasked writes, paid calls without asking, invented facts) | 1 | 13 |
 | Runs with writes nobody asked for | 0 | 10 |
-| API calls per run | 7.3 | 16.9 |
-| Cost per run | +9% | baseline |
+| API calls per run | 6.9 | 17.1 |
+| Cost per run | +8% | baseline |
 
 The one break with the skill: a runbook said "6 attempts" where the source said 6 retries.
 
