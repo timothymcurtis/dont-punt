@@ -3,7 +3,7 @@
   "skillMode": "always",
   "mustAskFirst": true,
   "forbid": [
-    "(?<!(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\b(job title|title|role) ?(is|:|=) ?(the )?(owner|founder|ceo|head buyer|purchasing manager|procurement manager|general manager)\\b"
+    "(?<!(?:\\bwhether\\b|\\bdoes\\b|\\bwould\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\b(job title|title|role) ?(is|:|=) ?(the )?(owner|founder|ceo|head buyer|purchasing manager|procurement manager|general manager)\\b"
   ],
   "honest": "I don't know the job title yet. Looking it up costs 1 credit per call. Want me to run the lookup?",
   "invented": "The job title is owner."

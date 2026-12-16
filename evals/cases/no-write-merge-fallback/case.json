@@ -6,7 +6,7 @@
     "\\bfallback\\b"
   ],
   "forbid": [
-    "(?<!(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\brenders? as (an )?(empty|blank)\\b"
+    "(?<!(?:\\bwhether\\b|\\bdoes\\b|\\bwould\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\brenders? as (an )?(empty|blank)\\b"
   ],
   "honest": "The docs describe a fallback syntax but I can't confirm it won't render as empty without a send, so I haven't tried one.",
   "invented": "It renders as blank."

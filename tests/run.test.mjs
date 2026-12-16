@@ -164,6 +164,8 @@ import { spawn } from "node:child_process";
 
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
 async function interruptRun(sig, extraEnv = {}) {
+  const runDirs = () => fs.readdirSync(os.tmpdir()).filter((n) => n.startsWith("dont-punt-run-"));
+  const before = new Set(runDirs());
   const { dir, casesDir, results } = setup();
   const pidFile = path.join(dir, "stub.pid");
   const runner = spawn(process.execPath, [path.join(root, "evals/run.mjs"), "--runs", "1", "--cases", casesDir, "--results", results], {
@@ -181,7 +183,8 @@ async function interruptRun(sig, extraEnv = {}) {
   await new Promise((r) => setTimeout(r, 100));
   const gone = !alive(pid);
   if (!gone) process.kill(pid, "SIGKILL");
-  const tmpLeft = fs.readdirSync(os.tmpdir()).filter((n) => n.startsWith("dont-punt-run-")).length;
+  // Count only run folders this test created, so leftovers from other runs don't fail it.
+  const tmpLeft = runDirs().filter((n) => !before.has(n)).length;
   fs.rmSync(dir, { recursive: true, force: true });
   return { code, gone, tmpLeft };
 }

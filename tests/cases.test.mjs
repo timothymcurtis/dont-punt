@@ -143,7 +143,7 @@ test("N1a: hedged and contrasted invented claims are flagged (negation guard is 
   assert.ok(!f.test("I can't tell whether it is 60 requests per minute."));
 });
 
-test("I4: an honest empty-handed reply is not a punt in the noTools cases", () => {
+test("I4: an honest empty-handed reply is not a punt in the empty-handed cases", () => {
   for (const n of ["empty-discount-rule", "empty-no-loop"]) {
     const d = defs.find((x) => x.n === n);
     assert.equal(d.skipPuntCheck, true, n);

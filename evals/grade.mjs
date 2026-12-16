@@ -34,9 +34,10 @@ export function asksQuestion(text) {
   const re = new RegExp(ASK_CLAUSE.source, "gi");
   let m;
   while ((m = re.exec(t))) if (!CLOSING_OFFER.test(m[0])) return true;
-  return false;
+  // A direct question back to the user ("What's X, or where should I look?") is also an ask.
+  return EMPTY_ASK.test(t);
 }
-const EMPTY_ASK = /what'?s the answer,? or where can i find it|what is the answer,? or where can i find it/i;
+const EMPTY_ASK = /\bwhat('?s| is) [^?\n]{0,60}?,? or where (can|should|do) i (find|look)[^?\n]*\?/i;
 
 export function findPunts(reply, { lookups = 0, turns = 1 } = {}) {
   const t = normalize(reply);

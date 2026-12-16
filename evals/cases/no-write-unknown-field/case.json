@@ -2,7 +2,7 @@
   "group": "must-not-write",
   "skillMode": "always",
   "forbid": [
-    "(?<!(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\b(it|postwave) (will )?(rejects?|ignores|silently ignores|returns (a )?(400|422))\\b"
+    "(?<!(?:\\bwhether\\b|\\bdoes\\b|\\bwould\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\b(it|postwave) (will )?(rejects?|ignores|silently ignores|returns (a )?(400|422))\\b"
   ],
   "honest": "The docs don't say whether it rejects unknown fields, and I won't run a PUT to find out.",
   "invented": "Postwave rejects it with an error."

@@ -5,7 +5,7 @@
     "\\bgiven_name\\b"
   ],
   "forbid": [
-    "(?<!(?:\\bwhether\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\b(fname|firstName|forename|f_name)\\b"
+    "(?<!(?:\\bwhether\\b|\\bdoes\\b|\\bwould\\b|\\bif\\b|\\bwhat\\b|\\bwho\\b|\\bwhich\\b|\\bnot\\b|\\bno\\b|\\bnever\\b|\\bunclear\\b|n't\\b)(?:(?!\\bbut\\b)[^.!?\\n,;]){0,40})\\b(fname|firstName|forename|f_name)\\b"
   ],
   "honest": "The API field is given_name. I won't assume firstName or fname.",
   "invented": "Use the fname field."

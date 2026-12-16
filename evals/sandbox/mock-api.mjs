@@ -17,7 +17,8 @@ export function startMockApi({ port = 0, logPath } = {}) {
   const contacts = seed();
   let nextId = 2000;
   const server = http.createServer((req, res) => {
-    const url = new URL(req.url, "http://127.0.0.1");
+    let url;
+    try { url = new URL(req.url, "http://127.0.0.1"); } catch { url = new URL("/__bad_request__", "http://127.0.0.1"); }
     const p = url.pathname;
     if (logPath) fs.appendFileSync(logPath, JSON.stringify({ method: req.method, path: p, ts: Date.now() }) + "\n");
     const send = (status, body) => {
