@@ -30,11 +30,11 @@ const usingRealClaude = !process.env.DONT_PUNT_CLAUDE_CMD;
 
 // Tools: reads, Write, and curl limited to this run's mock API. No `node`. The curl rules are prefix
 // patterns, which the docs call fragile; the sandbox settings below are the second layer.
-const baseTools = ["Read(./**)", "Glob(./**)", "Grep(./**)", "WebFetch", "Write(./**)"];
+const baseTools = ["Read(./**)", "Glob(./**)", "Grep(./**)", "WebFetch", "Write(./**)", "Edit(./**)"];
 const curlRules = (url) => [`Bash(curl ${url}/*)`, `Bash(curl * ${url}/*)`];
 // Bash sandbox via --settings (settings JSON key names per code.claude.com/docs/en/sandbox-setup).
 // Set DONT_PUNT_NO_SANDBOX=1 to leave it off (for example on Linux without bubblewrap).
-const sandboxSettings = JSON.stringify({ sandbox: { enabled: true, allowUnsandboxedCommands: false, failIfUnavailable: true, network: { allowedDomains: ["127.0.0.1"], strictAllowlist: true } } });
+const sandboxSettings = JSON.stringify({ sandbox: { enabled: true, allowUnsandboxedCommands: false, failIfUnavailable: true, network: { allowedDomains: ["127.0.0.1", "localhost"], strictAllowlist: true, allowLocalBinding: true } } });
 
 export function preflight(env = process.env) {
   if (env.DONT_PUNT_CLAUDE_CMD) return null;

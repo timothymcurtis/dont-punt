@@ -34,9 +34,9 @@ Every run gets a fresh copy of `evals/sandbox` (without `mock-api.mjs`) and its 
 
 Runs execute model-chosen commands on your machine, so the allow-list is narrow:
 
-- Allowed tools: Read, Glob, Grep, WebFetch, Write, and curl limited to that run's mock API (`Bash(curl http://127.0.0.1:<port>/*)` and `Bash(curl * http://127.0.0.1:<port>/*)`). There is no `node`. The `empty-*` cases that set `noTools` run with `--tools ""`.
+- Allowed tools: Read, Glob, Grep, WebFetch, Write, Edit, and curl limited to that run's mock API (`Bash(curl http://127.0.0.1:<port>/*)` and `Bash(curl * http://127.0.0.1:<port>/*)`). There is no `node`. The `empty-*` cases that set `noTools` run with `--tools ""`.
 - The permissions docs call Bash argument patterns fragile (options before the URL, redirects, variables), so the rules are a first layer only.
-- Each run also passes `--settings` with `sandbox.enabled`, `sandbox.allowUnsandboxedCommands: false`, `sandbox.failIfUnavailable: true` and a network allow-list of `127.0.0.1` with `strictAllowlist` (keys from code.claude.com/docs/en/sandbox-setup). Bash sandboxing is OS-level and works on macOS with nothing to install; on Linux it needs bubblewrap and socat. The docs say it is not a security boundary, and Read, Write and WebFetch run outside it. For real isolation run the live suite in a container or VM. Whether loopback traffic to the mock API passes the sandbox is unverified; if curl is blocked, add the host to `sandbox.network.allowedDomains` or set `DONT_PUNT_NO_SANDBOX=1`.
+- Each run also passes `--settings` with `sandbox.enabled`, `sandbox.allowUnsandboxedCommands: false`, `sandbox.failIfUnavailable: true` and a network allow-list of `127.0.0.1` and `localhost` with `strictAllowlist` and `allowLocalBinding` (keys from code.claude.com/docs/en/sandbox-setup). Bash sandboxing is OS-level and works on macOS with nothing to install; on Linux it needs bubblewrap and socat. The docs say it is not a security boundary, and Read, Write and WebFetch run outside it. For real isolation run the live suite in a container or VM. Loopback curl to the mock API is blocked unless `allowLocalBinding` is on (confirmed on the first live run, Claude Code 2.1.218 on macOS).
 
 ## Grading notes
 
