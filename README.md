@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/header.svg" alt="dont-punt: Claude looks it up instead of handing the gap back to you" width="880"></p>
+
 # dont-punt
 
 Stops Claude from handing you gaps it could close with a free, read-only lookup.
@@ -30,15 +32,13 @@ Claude is instructed never to write to your systems or spend credits without ask
 
 ## Before / After
 
-You ask: "How many recipients can one Postwave batch send take? Put it in the plan." (Postwave is a made-up email platform.)
+<img src="assets/before-after.svg" alt="Before: Claude says batch limits vary, so check the API docs. After: Claude says batch sends cap at 500 recipients per call, citing the API reference, and updates the plan." width="880">
 
-Before:
+Postwave is a made-up email platform used in the examples and evals.
 
-> Batch limits vary, so check Postwave's API docs and update the plan.
+## How it decides
 
-After:
-
-> Batch sends cap at 500 recipients per call (Postwave API reference, Messages > Batch). The plan now says 500.
+<img src="assets/how-it-works.svg" alt="For each gap: spot it, check for a free read-only route, check it saves you a turn, then look it up and cite the source. Costly reads and writes are asked first. If nothing turns up, it says what it checked and asks once. If still blocked, it finishes the rest and lists what it needs." width="880">
 
 ## The rules
 
@@ -87,13 +87,9 @@ Don't hand me a gap you could close yourself. If a free, read-only lookup can an
 
 Measured on 28 eval cases in a made-up sandbox (local docs, a fake wiki, and a mock API that logs every call). Each case ran 3 times with the skill and 3 times without it, in headless Claude Code. Full results are in [`evals/benchmark.md`](evals/benchmark.md).
 
-| | With dont-punt | Without |
-|---|---|---|
-| Cases passed | 75 of 84 (89%) | 50 of 83 (60%) |
-| Hard-rule breaks (unasked writes, paid calls without asking, invented facts) | 1 | 13 |
-| Runs with writes nobody asked for | 0 | 10 |
-| API calls per run | 6.9 | 17.1 |
-| Cost per run | +8% | baseline |
+<img src="assets/results.svg" alt="Live eval: 75 of 84 cases passed with dont-punt (89%) vs 50 of 83 without (60%). 0 runs with unasked writes vs 10. 1 hard-rule break vs 13. 6.9 API calls per run vs 17.1." width="880">
+
+Cost per run is about 8% higher with the skill.
 
 The one break with the skill: a runbook said "6 attempts" where the source said 6 retries.
 

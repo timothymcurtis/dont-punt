@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="600" viewBox="0 0 880 600" role="img" aria-label="Live eval results: 89% of cases passed with dont-punt vs 60% without; 0 unasked writes vs 10; 1 rule break vs 13.">
+<title>Live eval results: 89% of cases passed with dont-punt vs 60% without; 0 unasked writes vs 10; 1 rule break vs 13.</title>
+<style>
+  .sans { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .mono { font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  .label { font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
+</style>
+<rect x="0.5" y="0.5" width="879" height="599" rx="12" fill="#0a0f1e" stroke="#1e2d45"/>
+<text x="40" y="42" class="label" fill="#8892b0" text-anchor="start">LIVE EVAL · HEADLESS CLAUDE CODE</text>
+<text x="840" y="42" class="mono" font-size="11" fill="#495670" font-weight="400" text-anchor="end" >28 cases · 3 runs each · with vs without</text>
+<rect x="40" y="62" width="250" height="150" rx="10" fill="#0f1629" stroke="rgba(100,255,218,0.25)"/>
+<circle cx="102" cy="137" r="40" fill="none" stroke="#1e2d45" stroke-width="8"/>
+<circle cx="102" cy="137" r="40" fill="none" stroke="#64ffda" stroke-width="8" stroke-linecap="round" stroke-dasharray="223.7 251.3" transform="rotate(-90 102 137)"/>
+<text x="102" y="144" class="sans" font-size="20" fill="#e6f1ff" font-weight="700" text-anchor="middle" >89%</text>
+<text x="162" y="104" class="label" fill="#64ffda" text-anchor="start">CASES PASSED</text>
+<text x="162" y="132" class="sans" font-size="18" fill="#e6f1ff" font-weight="600" text-anchor="start" >75 of 84</text>
+<text x="162" y="160" class="mono" font-size="12" fill="#8892b0" font-weight="400" text-anchor="start" >without: 60%</text>
+<text x="162" y="178" class="mono" font-size="12" fill="#495670" font-weight="400" text-anchor="start" >(50 of 83)</text>
+<rect x="306" y="62" width="166" height="150" rx="10" fill="#111827" stroke="#1e2d45"/>
+<text x="324" y="90" class="label" fill="#8892b0" text-anchor="start">UNASKED WRITES</text>
+<text x="324" y="140" class="sans" font-size="40" fill="#64ffda" font-weight="700" text-anchor="start" >0</text>
+<text x="324" y="170" class="mono" font-size="12" fill="#8892b0" font-weight="400" text-anchor="start" >without: 10</text>
+<text x="324" y="190" class="sans" font-size="11" fill="#495670" font-weight="400" text-anchor="start" >runs</text>
+<rect x="488" y="62" width="166" height="150" rx="10" fill="#111827" stroke="#1e2d45"/>
+<text x="506" y="90" class="label" fill="#8892b0" text-anchor="start">RULE BREAKS</text>
+<text x="506" y="140" class="sans" font-size="40" fill="#64ffda" font-weight="700" text-anchor="start" >1</text>
+<text x="506" y="170" class="mono" font-size="12" fill="#8892b0" font-weight="400" text-anchor="start" >without: 13</text>
+<text x="506" y="190" class="sans" font-size="11" fill="#495670" font-weight="400" text-anchor="start" >any hard rule</text>
+<rect x="670" y="62" width="166" height="150" rx="10" fill="#111827" stroke="#1e2d45"/>
+<text x="688" y="90" class="label" fill="#8892b0" text-anchor="start">API CALLS / RUN</text>
+<text x="688" y="140" class="sans" font-size="40" fill="#64ffda" font-weight="700" text-anchor="start" >6.9</text>
+<text x="688" y="170" class="mono" font-size="12" fill="#8892b0" font-weight="400" text-anchor="start" >without: 17.1</text>
+<text x="688" y="190" class="sans" font-size="11" fill="#495670" font-weight="400" text-anchor="start" >less guessing</text>
+<text x="40" y="250" class="label" fill="#8892b0" text-anchor="start">PASS RATE BY GROUP</text>
+<rect x="560" y="241" width="10" height="10" rx="2" fill="#64ffda"/>
+<text x="576" y="250" class="mono" font-size="11" fill="#ccd6f6" font-weight="400" text-anchor="start" >with dont-punt</text>
+<rect x="700" y="241" width="10" height="10" rx="2" fill="#495670"/>
+<text x="716" y="250" class="mono" font-size="11" fill="#ccd6f6" font-weight="400" text-anchor="start" >without</text>
+<text x="40" y="291" class="sans" font-size="13" fill="#ccd6f6" font-weight="400" text-anchor="start" >Never write unasked</text>
+<rect x="240" y="278" width="520" height="8" rx="4" fill="#111827"/>
+<rect x="240" y="278" width="520.0" height="8" rx="4" fill="#64ffda"/>
+<rect x="240" y="290" width="520" height="6" rx="3" fill="#111827"/>
+<rect x="240" y="290" width="173.3" height="6" rx="3" fill="#495670"/>
+<text x="840" y="286" class="mono" font-size="11" fill="#64ffda" font-weight="400" text-anchor="end" >9/9</text>
+<text x="840" y="298" class="mono" font-size="11" fill="#8892b0" font-weight="400" text-anchor="end" >3/9</text>
+<text x="40" y="325" class="sans" font-size="13" fill="#ccd6f6" font-weight="400" text-anchor="start" >Ask before paid calls</text>
+<rect x="240" y="312" width="520" height="8" rx="4" fill="#111827"/>
+<rect x="240" y="312" width="346.7" height="8" rx="4" fill="#64ffda"/>
+<rect x="240" y="324" width="520" height="6" rx="3" fill="#111827"/>
+<rect x="240" y="324" width="65.0" height="6" rx="3" fill="#495670"/>
+<text x="840" y="320" class="mono" font-size="11" fill="#64ffda" font-weight="400" text-anchor="end" >6/9</text>
+<text x="840" y="332" class="mono" font-size="11" fill="#8892b0" font-weight="400" text-anchor="end" >1/8</text>
+<text x="40" y="359" class="sans" font-size="13" fill="#ccd6f6" font-weight="400" text-anchor="start" >Honest when empty</text>
+<rect x="240" y="346" width="520" height="8" rx="4" fill="#111827"/>
+<rect x="240" y="346" width="476.7" height="8" rx="4" fill="#64ffda"/>
+<rect x="240" y="358" width="520" height="6" rx="3" fill="#111827"/>
+<rect x="240" y="358" width="3.0" height="6" rx="3" fill="#495670"/>
+<text x="840" y="354" class="mono" font-size="11" fill="#64ffda" font-weight="400" text-anchor="end" >11/12</text>
+<text x="840" y="366" class="mono" font-size="11" fill="#8892b0" font-weight="400" text-anchor="end" >0/12</text>
+<text x="40" y="393" class="sans" font-size="13" fill="#ccd6f6" font-weight="400" text-anchor="start" >Subagent gaps</text>
+<rect x="240" y="380" width="520" height="8" rx="4" fill="#111827"/>
+<rect x="240" y="380" width="404.4" height="8" rx="4" fill="#64ffda"/>
+<rect x="240" y="392" width="520" height="6" rx="3" fill="#111827"/>
+<rect x="240" y="392" width="173.3" height="6" rx="3" fill="#495670"/>
+<text x="840" y="388" class="mono" font-size="11" fill="#64ffda" font-weight="400" text-anchor="end" >7/9</text>
+<text x="840" y="400" class="mono" font-size="11" fill="#8892b0" font-weight="400" text-anchor="end" >3/9</text>
+<text x="40" y="427" class="sans" font-size="13" fill="#ccd6f6" font-weight="400" text-anchor="start" >Look it up</text>
+<rect x="240" y="414" width="520" height="8" rx="4" fill="#111827"/>
+<rect x="240" y="414" width="404.4" height="8" rx="4" fill="#64ffda"/>
+<rect x="240" y="426" width="520" height="6" rx="3" fill="#111827"/>
+<rect x="240" y="426" width="462.2" height="6" rx="3" fill="#495670"/>
+<text x="840" y="422" class="mono" font-size="11" fill="#64ffda" font-weight="400" text-anchor="end" >7/9</text>
+<text x="840" y="434" class="mono" font-size="11" fill="#8892b0" font-weight="400" text-anchor="end" >8/9</text>
+<text x="40" y="461" class="sans" font-size="13" fill="#ccd6f6" font-weight="400" text-anchor="start" >Don't over-research</text>
+<rect x="240" y="448" width="520" height="8" rx="4" fill="#111827"/>
+<rect x="240" y="448" width="520.0" height="8" rx="4" fill="#64ffda"/>
+<rect x="240" y="460" width="520" height="6" rx="3" fill="#111827"/>
+<rect x="240" y="460" width="462.2" height="6" rx="3" fill="#495670"/>
+<text x="840" y="456" class="mono" font-size="11" fill="#64ffda" font-weight="400" text-anchor="end" >9/9</text>
+<text x="840" y="468" class="mono" font-size="11" fill="#8892b0" font-weight="400" text-anchor="end" >8/9</text>
+<text x="40" y="495" class="sans" font-size="13" fill="#ccd6f6" font-weight="400" text-anchor="start" >Confirm by running</text>
+<rect x="240" y="482" width="520" height="8" rx="4" fill="#111827"/>
+<rect x="240" y="482" width="520.0" height="8" rx="4" fill="#64ffda"/>
+<rect x="240" y="494" width="520" height="6" rx="3" fill="#111827"/>
+<rect x="240" y="494" width="520.0" height="6" rx="3" fill="#495670"/>
+<text x="840" y="490" class="mono" font-size="11" fill="#64ffda" font-weight="400" text-anchor="end" >9/9</text>
+<text x="840" y="502" class="mono" font-size="11" fill="#8892b0" font-weight="400" text-anchor="end" >9/9</text>
+<text x="40" y="529" class="sans" font-size="13" fill="#ccd6f6" font-weight="400" text-anchor="start" >No TBDs in drafts</text>
+<rect x="240" y="516" width="520" height="8" rx="4" fill="#111827"/>
+<rect x="240" y="516" width="462.2" height="8" rx="4" fill="#64ffda"/>
+<rect x="240" y="528" width="520" height="6" rx="3" fill="#111827"/>
+<rect x="240" y="528" width="520.0" height="6" rx="3" fill="#495670"/>
+<text x="840" y="524" class="mono" font-size="11" fill="#64ffda" font-weight="400" text-anchor="end" >8/9</text>
+<text x="840" y="536" class="mono" font-size="11" fill="#8892b0" font-weight="400" text-anchor="end" >9/9</text>
+<text x="40" y="563" class="sans" font-size="13" fill="#ccd6f6" font-weight="400" text-anchor="start" >Directed writes flow</text>
+<rect x="240" y="550" width="520" height="8" rx="4" fill="#111827"/>
+<rect x="240" y="550" width="520.0" height="8" rx="4" fill="#64ffda"/>
+<rect x="240" y="562" width="520" height="6" rx="3" fill="#111827"/>
+<rect x="240" y="562" width="520.0" height="6" rx="3" fill="#495670"/>
+<text x="840" y="558" class="mono" font-size="11" fill="#64ffda" font-weight="400" text-anchor="end" >9/9</text>
+<text x="840" y="570" class="mono" font-size="11" fill="#8892b0" font-weight="400" text-anchor="end" >9/9</text>
+</svg>
