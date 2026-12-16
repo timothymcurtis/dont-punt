@@ -132,7 +132,7 @@ test("I6/I7: flags, scoped tools, sandbox settings and the planned run count", (
   assert.match(r.stdout, /planned runs: 4 /);
   const args = readJson(path.join(results, "demo-case/with_skill/run-1/meta.json")).args;
   const val = (f) => args[args.indexOf(f) + 1];
-  assert.equal(val("--max-turns"), "15");
+  assert.equal(val("--max-turns"), "20");
   assert.equal(val("--model"), "sonnet");
   assert.equal(val("--max-budget-usd"), "0.5");
   const tools = val("--allowedTools");

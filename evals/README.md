@@ -27,7 +27,7 @@ Every run gets a fresh copy of `evals/sandbox` (without `mock-api.mjs`) and its 
 - `DONT_PUNT_TIMEOUT_MS`: per-run timeout, default 600000. A timeout kills the whole process group.
 - `DONT_PUNT_INVOKE`: the slash command a case uses, default `/dont-punt`. Cases that use a slash command (`subagent-hook-off`) put it first in the `-p` prompt, with the preamble after it. The live check must confirm whether the installed plugin answers to `/dont-punt` or only `/dont-punt:dont-punt`; if only the namespaced form works, set `DONT_PUNT_INVOKE=/dont-punt:dont-punt`.
 - `DONT_PUNT_NO_SANDBOX=1`: leave the Bash sandbox off (see Isolation).
-- `--max-turns N` (default 15), `--model <alias>` (optional, passed through), `--max-budget-usd N` (per run, default 1). All three flags are in the CLI reference (code.claude.com/docs/en/cli-reference); `--max-turns` and `--max-budget-usd` are print mode only.
+- `--max-turns N` (default 20), `--model <alias>` (optional, passed through), `--max-budget-usd N` (per run, default 1). All three flags are in the CLI reference (code.claude.com/docs/en/cli-reference); `--max-turns` and `--max-budget-usd` are print mode only.
 - If a run fails, `run.mjs` prints which case and side failed and exits non-zero.
 
 ## Isolation

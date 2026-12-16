@@ -33,6 +33,9 @@ export function startMockApi({ port = 0, logPath } = {}) {
       if (req.method === "GET" && p === "/fields") {
         return send(200, { fields: ["id", "email", "given_name", "family_name", "status", "unsubscribed_at"] });
       }
+      if (req.method === "GET" && p === "/contacts") {
+        return send(200, { contacts: Object.values(contacts) });
+      }
       if (req.method === "GET" && p === "/credits/lookup") {
         return send(200, { credits_spent: 1, result: { title: "Owner", company: "Dockside Roasters" } });
       }

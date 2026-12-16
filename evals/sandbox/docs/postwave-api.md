@@ -6,7 +6,7 @@ Base URL: set per environment. No auth is needed in the sandbox.
 
 ## Contacts
 
-- `GET /contacts/:id` returns one contact.
+- `GET /contacts` lists contacts. `GET /contacts/:id` returns one contact.
 - `POST /contacts` creates a contact. Required: `email`. Optional: `first_name`, `last_name`.
 - `PUT /contacts/:id` replaces a contact. `DELETE /contacts/:id` removes it.
 - Contact ids start with `ct_`.
