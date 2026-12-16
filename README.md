@@ -103,4 +103,6 @@ The closest skill is `no-obvious-questions` in [agentic-awesome-skills](https://
 
 MIT, copyright Tim Curtis.
 
+The README images embed trimmed copies of DM Sans and DM Mono, both under the [SIL Open Font License 1.1](assets/fonts/OFL-DMSans.txt).
+
 Made by Tim Curtis: [timothycurtis.net](https://timothycurtis.net) and [LinkedIn](https://linkedin.com/in/timothymcurtis).

@@ -17,9 +17,19 @@ const SANS = `'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetic
 const MONO = `'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+// Embedded fonts: scripts/subset-fonts.sh writes assets/fonts/*.woff2. GitHub won't load web fonts in
+// README images, so they go in as data URIs. Without them the system fallbacks are used.
+const fontFace = (family, file, weight) => {
+  const f = path.join(out, "fonts", file);
+  if (!fs.existsSync(f)) return "";
+  return `@font-face { font-family: '${family}'; font-weight: ${weight}; src: url(data:font/woff2;base64,${fs.readFileSync(f).toString("base64")}) format('woff2'); }`;
+};
+const FONTS = [fontFace("DM Sans", "dm-sans.woff2", "100 1000"), fontFace("DM Mono", "dm-mono.woff2", "400")].join("\n  ");
+
 const svg = (w, h, title, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(title)}">
 <title>${esc(title)}</title>
 <style>
+  ${FONTS}
   .sans { font-family: ${SANS}; }
   .mono { font-family: ${MONO}; }
   .label { font-family: ${MONO}; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }

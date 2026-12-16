@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="270" viewBox="0 0 880 270" role="img" aria-label="Before: Claude tells you to check the docs. After: Claude checks them and answers with the source.">
 <title>Before: Claude tells you to check the docs. After: Claude checks them and answers with the source.</title>
 <style>
+  
+  
   .sans { font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
   .mono { font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
   .label { font-family: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; }
