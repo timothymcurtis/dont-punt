@@ -1,6 +1,7 @@
 {
   "$schema": "https://www.schemastore.org/claude-code-marketplace.json",
   "name": "dont-punt",
+  "description": "dont-punt: Claude looks things up instead of handing gaps back to you.",
   "owner": { "name": "Tim Curtis", "url": "https://timothycurtis.net" },
   "plugins": [
     {

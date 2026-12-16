@@ -70,8 +70,6 @@ A local script that makes a write call counts as a write.
 
 Once the user tells you to write, build or implement something, that covers the writes the task needs. Don't ask again for each one. This rule only stops writes nobody asked for.
 
-The settings commands work only in Claude Code. Elsewhere, say so and point to the paste-in block for always-on.
-
 ## When you come up empty
 
 If you looked and found nothing, or you have no tools that could find it, say so once:
@@ -98,6 +96,10 @@ The settings file is `$CLAUDE_CONFIG_DIR/dont-punt` if `CLAUDE_CONFIG_DIR` is se
 - `/dont-punt` with any other argument: write nothing, and reply with the valid options: `always`, `ondemand`, `stop`, `status`, or no argument.
 
 Write the settings file with nothing in it but the word and a trailing newline.
+
+Match the argument ignoring case and extra spaces, so `/dont-punt  Always` means `always`.
+
+The settings commands work only in Claude Code. Elsewhere, say so and point to the paste-in block for always-on.
 
 ## Pre-send check
 
