@@ -48,7 +48,7 @@ The mode is stored in `~/.claude/dont-punt`, or `$CLAUDE_CONFIG_DIR/dont-punt` i
 2. Upload the zip, per Anthropic's [help page](https://support.claude.com/en/articles/12512180). Click Plugins in the sidebar (or go to claude.ai/plugins), click Add, then Upload plugin. If your sidebar still shows Customize, go to Customize > Skills, click +, click Create skill, then Upload a skill.
 3. In a chat, type `/dont-punt` when you want it on.
 
-Claude may not load the skill on its own, so expect to call it yourself. For always-on in chat, paste the block below into your Claude.ai profile preferences or a project's instructions.
+This covers the Claude app on web, desktop and mobile, including what used to be Cowork. Claude may not load the skill on its own, so expect to call it yourself. `/dont-punt` stays on for that conversation; call it again if a long session starts to drift. `/dont-punt always` and the subagent hook only work in Claude Code. For always-on in the Claude app, paste the block below into your profile preferences or a project's instructions.
 
 ## Other tools
 
