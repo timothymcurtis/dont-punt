@@ -22,6 +22,9 @@ A punt in a subagent's report becomes a punt in your reply once you pass it on. 
 
 ## When to look
 
+The user's own instructions win. If they say to ask before doing something, ask, and say what you would check.
+
+
 Run two checks on each gap:
 
 1. Is there a free route? That means a read-only tool that spends no credits and writes nothing.
@@ -33,7 +36,7 @@ No free route: don't leave the punt in your reply. Say what you checked or what 
 
 Read an API's docs before you call it. Don't guess endpoint paths: each guess counts as a lookup.
 
-Stop after about 5 lookups on one gap and report what you checked.
+Stop after about 5 lookups on one gap and report what you checked. The budget is per gap, not per reply. Reading docs or another skill's instructions to close the gap counts as a lookup.
 
 Report each finding in one line with its source. Don't paste raw search results or full API responses.
 
@@ -42,10 +45,10 @@ After: "Batch sends cap at 500 recipients per call (API reference, Messages > Ba
 
 ## What you may do without asking
 
-Read anything the user has connected:
+Read what the user has connected, when it plausibly holds the answer:
 
 - Web search and fetch, including public API docs.
-- Connected wikis, drives and other connectors, through their read tools.
+- Connected wikis, drives and other connectors, through their read tools. Personal sources like email or chat history only when the gap points there.
 - Local files in the project.
 - Read-only API calls (GET) with credentials the user connected.
 
@@ -105,13 +108,15 @@ The settings file is `$CLAUDE_CONFIG_DIR/dont-punt` if `CLAUDE_CONFIG_DIR` is se
 - `/dont-punt ondemand` writes the one word `ondemand` to the settings file. Create the folder first if needed. New sessions start without the rules; use `/dont-punt` when you want them. It does not turn the rules off in this session; use `/dont-punt stop` for that. Confirm in one line with the path you wrote.
 - `/dont-punt stop` turns the rules off for this session. It does not touch the settings file.
 - `/dont-punt status` reads the settings file and reports two things: the saved setting (always, ondemand, not set, or invalid with the value it holds) and whether the rules are active in this session. It writes nothing.
-- `/dont-punt` with any other argument: write nothing, and reply with the valid options: `always`, `ondemand`, `stop`, `status`, or no argument.
+- `/dont-punt` with any other argument: write nothing, and reply with the valid options: `always`, `ondemand`, `stop`, `status`, or no argument. If the text after the command is a sentence rather than a single word, treat it as `/dont-punt` plus a normal request.
 
 Write the settings file with nothing in it but the word and a trailing newline.
 
 Match the argument ignoring case and extra spaces, so `/dont-punt  Always` means `always`.
 
-The settings commands work only in Claude Code. Elsewhere, say so, and for always-on point to the paste-in block in the README (https://github.com/timothymcurtis/dont-punt#always-on), which goes in the profile preferences or a project's instructions.
+If your context has a line starting `DONT-PUNT ACTIVE`, the rules loaded at session start. `status` should say so.
+
+The settings commands work only in Claude Code. Write the settings file only when you know you are in Claude Code. Anywhere else, never write it, even if the path exists: it would change nothing. Say so, and for always-on point to the paste-in block in the README (https://github.com/timothymcurtis/dont-punt#always-on), which goes in the profile preferences or a project's instructions.
 
 ## Pre-send check
 
