@@ -111,7 +111,7 @@ Write the settings file with nothing in it but the word and a trailing newline.
 
 Match the argument ignoring case and extra spaces, so `/dont-punt  Always` means `always`.
 
-The settings commands work only in Claude Code. Elsewhere, say so and point to the paste-in block for always-on.
+The settings commands work only in Claude Code. Elsewhere, say so, and for always-on point to the paste-in block in the README (https://github.com/timothymcurtis/dont-punt#always-on), which goes in the profile preferences or a project's instructions.
 
 ## Pre-send check
 
