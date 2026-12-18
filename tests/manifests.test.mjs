@@ -16,6 +16,6 @@ test("manifests name the plugin dont-punt", () => {
 test("versions never drift", () => {
   const plugin = load(".claude-plugin/plugin.json");
   const market = load(".claude-plugin/marketplace.json");
-  assert.equal(plugin.version, "0.1.0");
+  assert.equal(plugin.version, "0.1.1");
   assert.equal(plugin.version, market.plugins[0].version ?? plugin.version);
 });

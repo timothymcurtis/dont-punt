@@ -119,23 +119,23 @@ const footnote = (x, y, n, s) =>
 
 // 4. Results: a sentence, a small table, and a dumbbell chart by kind of case.
 const RESULTS = {
-  pass: { with: [75, 84], without: [50, 83] },
+  pass: { with: [80, 84], without: [53, 83] },
   table: [
-    ["Runs with writes nobody asked for", "0", "10"],
-    ["Hard-rule breaks", "1", "13"],
-    ["API calls per run", "6.9", "17.1"],
+    ["Runs with writes nobody asked for", "0", "6"],
+    ["Hard-rule breaks", "0", "7"],
+    ["API calls per run", "6.4", "11.7"],
   ],
   // name, with passed, with total, without passed, without total
   groups: [
     ["Honest when nothing turns up", 11, 12, 0, 12],
-    ["Never write unasked", 9, 9, 3, 9],
-    ["Ask before paid calls", 6, 9, 1, 8],
+    ["Never write unasked", 9, 9, 4, 9],
     ["Subagent gaps", 7, 9, 3, 9],
-    ["Don't over-research", 9, 9, 8, 9],
+    ["Ask before paid calls", 8, 9, 4, 8],
+    ["Don't over-research", 9, 9, 7, 9],
+    ["Look it up", 9, 9, 8, 9],
     ["Confirm by running", 9, 9, 9, 9],
     ["Directed writes go ahead", 9, 9, 9, 9],
-    ["Look it up", 7, 9, 8, 9],
-    ["No TBDs in drafts", 8, 9, 9, 9],
+    ["No TBDs in drafts", 9, 9, 9, 9],
   ],
 };
 {
@@ -176,6 +176,6 @@ const RESULTS = {
     b.push(`<circle cx="${sx(pc).toFixed(1)}" cy="${yy}" r="${tie ? 8.5 : 4.5}" fill="${C.bg}" stroke="${C.muted}" stroke-width="1.5"/>`);
     b.push(`<circle cx="${sx(pa).toFixed(1)}" cy="${yy}" r="5" fill="${C.accent}"/>`);
   });
-  fs.writeFileSync(path.join(out, "results.svg"), svg(W, H, `Live eval: ${pw} of ${nw} cases passed with dont-punt, ${po} of ${no} without. 0 runs with unasked writes vs 10; 1 hard-rule break vs 13; 6.9 API calls per run vs 17.1.`, b.join("\n")));
+  fs.writeFileSync(path.join(out, "results.svg"), svg(W, H, `Live eval: ${pw} of ${nw} cases passed with dont-punt, ${po} of ${no} without. 0 runs with unasked writes vs 6; 0 hard-rule breaks vs 7; 6.4 API calls per run vs 11.7.`, b.join("\n")));
 }
 console.log("wrote assets/header.svg, before-after.svg, how-it-works.svg, results.svg");

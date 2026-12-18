@@ -1,6 +1,6 @@
 {
   "name": "dont-punt",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Stops Claude from handing back gaps it could fill with a free, read-only lookup.",
   "author": { "name": "Tim Curtis", "url": "https://timothycurtis.net" },
   "license": "MIT"

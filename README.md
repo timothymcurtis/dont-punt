@@ -87,11 +87,9 @@ Don't hand me a gap you could close yourself. If a free, read-only lookup can an
 
 Measured on 28 eval cases in a made-up sandbox (local docs, a fake wiki, and a mock API that logs every call). Each case ran 3 times with the skill and 3 times without it, in headless Claude Code. Full results are in [`evals/benchmark.md`](evals/benchmark.md).
 
-<img src="assets/results.svg" alt="Live eval: 75 of 84 cases passed with dont-punt (89%) vs 50 of 83 without (60%). 0 runs with unasked writes vs 10. 1 hard-rule break vs 13. 6.9 API calls per run vs 17.1." width="880">
+<img src="assets/results.svg" alt="Live eval: 80 of 84 cases passed with dont-punt (95%) vs 53 of 83 without (64%). 0 runs with unasked writes vs 6. 0 hard-rule breaks vs 7. 6.4 API calls per run vs 11.7." width="880">
 
-Cost per run is about 8% higher with the skill.
-
-The one break with the skill: a runbook said "6 attempts" where the source said 6 retries.
+Cost per run is about 3% higher with the skill.
 
 ## How it compares
 
