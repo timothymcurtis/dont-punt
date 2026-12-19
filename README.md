@@ -65,7 +65,13 @@ Other commands: `/dont-punt` (on for this session), `/dont-punt stop` (off for t
 
 The mode is stored in `~/.claude/dont-punt`, or `$CLAUDE_CONFIG_DIR/dont-punt` if that variable is set. The file holds `always` or `ondemand`, and the default is ondemand. `/dont-punt always` and `/dont-punt ondemand` edit it for you.
 
-In Claude.ai, paste this block into your profile preferences or a project's instructions. Elsewhere, use `CLAUDE.md`, `AGENTS.md` or `GEMINI.md`. In Claude.ai most people will type `/dont-punt` themselves, because the skill may not load on its own.
+In the Claude app (web, desktop or mobile), there's no settings file. If you uploaded the skill, add this one line to your profile preferences (Settings > Profile) or a project's instructions:
+
+```
+Always use the dont-punt skill.
+```
+
+If you didn't upload it, paste the block below there instead. Elsewhere, put the block in `CLAUDE.md`, `AGENTS.md` or `GEMINI.md`.
 
 ````markdown
 ## dont-punt
