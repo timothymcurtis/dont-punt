@@ -1,5 +1,6 @@
 {
   "name": "dont-punt",
+  "displayName": "Don't Punt",
   "version": "0.1.1",
   "description": "Stops Claude from handing back gaps it could fill with a free, read-only lookup.",
   "author": {
@@ -8,6 +9,9 @@
   },
   "homepage": "https://github.com/timothymcurtis/dont-punt",
   "repository": "https://github.com/timothymcurtis/dont-punt",
+  "documentationUrl": "https://github.com/timothymcurtis/dont-punt#readme",
+  "supportUrl": "https://github.com/timothymcurtis/dont-punt/issues",
+  "privacyPolicyUrl": "https://github.com/timothymcurtis/dont-punt/blob/main/PRIVACY.md",
   "license": "MIT",
   "keywords": [
     "research",
