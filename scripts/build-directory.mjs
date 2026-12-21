@@ -26,7 +26,7 @@ fs.writeFileSync(
     keywords: ["research", "lookups", "honesty", "productivity"],
   }, null, 2) + "\n",
 );
-// assets/icon.png: "TBD" in DM Sans Bold, struck through in mint, 1024 px. Rendered once with headless Chrome.
+// assets/icon.png: a "?" in DM Sans Bold, struck through in mint, with a mint footnote "1". 1024 px. Rendered once with headless Chrome.
 fs.copyFileSync(path.join(root, "assets", "icon.png"), path.join(dir, ".claude-plugin", "icon.png"));
 
 console.log(`wrote directory/ (v${plugin.version})`);
