@@ -41,4 +41,4 @@ Any other argument writes nothing and lists the valid options.
 2. `npx skills add timothymcurtis/dont-punt` (vercel-labs/skills, Node 22.20+). Skill only, no hooks; always-on there means the paste-in block.
 3. Claude.ai: upload `dont-punt.zip` from the latest release; paste the block into instructions for always-on.
 
-See [design.md](design.md) for the rules and why, and [testing.md](testing.md) for how it's tested.
+See [design.md](design.md) for the rules and why, [testing.md](testing.md) for how it's tested, and [releasing.md](releasing.md) for how to ship an update.
