@@ -20,6 +20,8 @@ Always use the dont-punt skill.
 
 Nothing. This plugin is a single skill file: instructions for Claude, with no code or network calls of its own. Any lookups Claude does go through tools you already have and approve as usual. It stores nothing.
 
+Working mostly in Claude Code? The GitHub edition adds a saved always-on switch and carries the rules into delegated work: https://github.com/timothymcurtis/dont-punt
+
 ## Does it work?
 
 On 28 test cases, run 3 times each with and without the skill, 80 of 84 runs passed with it and 53 of 83 without. With the skill there were no writes nobody asked for and no hard-rule breaks. Cost per run was about 3% higher. Details: https://github.com/timothymcurtis/dont-punt#does-it-work
