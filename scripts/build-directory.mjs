@@ -4,6 +4,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { directorySkill } from "./directory-skill.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const dir = path.join(root, "directory");
@@ -11,7 +12,10 @@ const plugin = JSON.parse(fs.readFileSync(path.join(root, ".claude-plugin", "plu
 
 fs.mkdirSync(path.join(dir, ".claude-plugin"), { recursive: true });
 fs.mkdirSync(path.join(dir, "skills", "dont-punt"), { recursive: true });
-fs.copyFileSync(path.join(root, "skills", "dont-punt", "SKILL.md"), path.join(dir, "skills", "dont-punt", "SKILL.md"));
+fs.writeFileSync(
+  path.join(dir, "skills", "dont-punt", "SKILL.md"),
+  directorySkill(fs.readFileSync(path.join(root, "skills", "dont-punt", "SKILL.md"), "utf8")),
+);
 fs.copyFileSync(path.join(root, "LICENSE"), path.join(dir, "LICENSE"));
 fs.writeFileSync(
   path.join(dir, ".claude-plugin", "plugin.json"),

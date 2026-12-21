@@ -8,9 +8,9 @@ It never writes to your systems, sends anything or spends credits to find someth
 
 ## Use it
 
-Type `/dont-punt` to turn it on for the current conversation. It first fixes any punts in Claude's last reply, then stays on. Claude can also load it on its own when a reply is heading toward a punt.
+Type `/dont-punt` to turn it on for the current conversation. It first fixes any punts in Claude's last reply, then stays on. Type `/dont-punt stop` to turn it off. Claude can also load it on its own when a reply is heading toward a punt.
 
-For always-on, add this line to CLAUDE.md in Claude Code, or to your profile preferences in the Claude app:
+To keep it on in every conversation, add this line to your profile preferences or project instructions:
 
 ```
 Always use the dont-punt skill.
@@ -18,9 +18,7 @@ Always use the dont-punt skill.
 
 ## What it runs
 
-Nothing. This edition is a single skill file: instructions for Claude, with no hooks, scripts or network calls of its own. Any lookups Claude does go through tools you already have and approve as usual. It stores nothing.
-
-The GitHub edition adds optional hooks for a saved always-on setting and for subagents: https://github.com/timothymcurtis/dont-punt
+Nothing. This plugin is a single skill file: instructions for Claude, with no code or network calls of its own. Any lookups Claude does go through tools you already have and approve as usual. It stores nothing.
 
 ## Does it work?
 

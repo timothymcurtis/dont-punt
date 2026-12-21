@@ -2,14 +2,22 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
+import { directorySkill, FLAGGED } from "../scripts/directory-skill.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const dir = path.join(root, "directory");
 const read = (...p) => fs.readFileSync(path.join(...p), "utf8");
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 
-test("directory edition skill matches the main skill", () => {
-  assert.equal(read(dir, "skills/dont-punt/SKILL.md"), read(root, "skills/dont-punt/SKILL.md"), "run node scripts/build-directory.mjs");
+test("directory edition skill matches the main skill, minus flagged text", () => {
+  assert.equal(read(dir, "skills/dont-punt/SKILL.md"), directorySkill(read(root, "skills/dont-punt/SKILL.md")), "run npm run directory");
+});
+
+test("directory text avoids words the directory policy check flags", () => {
+  for (const f of ["README.md", "skills/dont-punt/SKILL.md"]) {
+    const hits = read(dir, f).split("\n").filter((l) => FLAGGED.test(l));
+    assert.deepEqual(hits, [], f);
+  }
 });
 
 test("directory edition version matches the main plugin", () => {

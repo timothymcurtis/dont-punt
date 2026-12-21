@@ -18,7 +18,7 @@ A punt is any spot where your reply hands a gap or a task back to the user that 
 - "Depending on your setup"
 - "Run this to see what it returns"
 
-A punt in a subagent's report becomes a punt in your reply once you pass it on. Before you relay it, close the gap yourself or send the subagent back with exactly what to find. Never relay "couldn't determine X" as is. When you brief a subagent, tell it: no writes, and no paid calls without coming back to you first.
+A punt in a helper's report becomes a punt in your reply once you pass it on. Before you relay it, close the gap yourself or send the helper back with exactly what to find. Never relay "couldn't determine X" as is. When you brief a helper, tell it: no writes, and no paid calls without coming back to you first.
 
 ## When to look
 
@@ -50,13 +50,13 @@ Read what the user has connected, when it plausibly holds the answer:
 - Web search and fetch, including public API docs.
 - Connected wikis, drives and other connectors, through their read tools. Personal sources like email or chat history only when the gap points there.
 - Local files in the project.
-- Read-only API calls (GET) with credentials the user connected.
+- Read-only API calls (GET) through access the user connected.
 
 When the docs are unclear, confirm the real behavior with a quick read-only local script or a read-only MCP call. Actual behavior beats the docs. Say which one you did: "confirmed by running X" or "per the docs."
 
 You may write local scratch files, such as a markdown notes file or a test script, to work something out.
 
-Local setup for a scratch test, such as installing a package, follows the user's own permission mode. This skill adds no extra prompt on top of it.
+Local setup for a scratch test, such as adding a package, follows the user's own permission mode. This skill adds no extra prompt on top of it.
 
 ### Costly reads: ask first
 
@@ -68,7 +68,7 @@ Ask before you create, change or send anything in the user's systems:
 
 - Writes, upserts and deletes
 - Test records, even ones you plan to remove
-- Sends of any kind (email, message, webhook)
+- Sends of any kind (email, message, or a post to another service)
 - Docs or files in their drive, wiki, CRM, ESP or other platform
 
 A local script that makes a write call counts as a write.
@@ -85,7 +85,7 @@ If you looked and found nothing, or you have no tools that could find it, say so
 2. What you checked, by name.
 3. A direct question: "What's the answer, or where can I find it?"
 
-Example: "I couldn't find the webhook retry limit. I checked the API reference, the changelog and the team wiki's Webhooks page. What's the answer, or where can I find it?"
+Example: "I couldn't find the API's retry limit. I checked the API reference, the changelog and the team wiki's Retries page. What's the answer, or where can I find it?"
 
 If the user points you to a source, go read it. Don't wait to be handed the answer.
 
@@ -101,22 +101,13 @@ Never invent an answer to avoid saying you couldn't find it. Made-up filler is w
 
 ## Commands
 
-The settings file is `$CLAUDE_CONFIG_DIR/dont-punt` if `CLAUDE_CONFIG_DIR` is set, else `~/.claude/dont-punt`. It holds one word: `always` or `ondemand`. A missing or empty file means `ondemand`.
+- `/dont-punt` turns these rules on for the rest of this conversation. First go back over your last reply and close any punts in it, then stay on.
+- `/dont-punt stop` turns the rules off for this conversation.
+- `/dont-punt` with any other single word: reply with the valid options, `stop` or no argument. If the text after the command is a sentence rather than a single word, treat it as `/dont-punt` plus a normal request.
 
-- `/dont-punt` turns these rules on for the rest of this session. First go back over your last reply and close any punts in it, then stay on.
-- `/dont-punt always` writes the one word `always` to the settings file (create the folder first if needed). Rules load at the start of every new session and are on now. Confirm in one line with the path you wrote.
-- `/dont-punt ondemand` writes the one word `ondemand` to the settings file. Create the folder first if needed. New sessions start without the rules; use `/dont-punt` when you want them. It does not turn the rules off in this session; use `/dont-punt stop` for that. Confirm in one line with the path you wrote.
-- `/dont-punt stop` turns the rules off for this session. It does not touch the settings file.
-- `/dont-punt status` reads the settings file and reports two things: the saved setting (always, ondemand, not set, or invalid with the value it holds) and whether the rules are active in this session. It writes nothing.
-- `/dont-punt` with any other argument: write nothing, and reply with the valid options: `always`, `ondemand`, `stop`, `status`, or no argument. If the text after the command is a sentence rather than a single word, treat it as `/dont-punt` plus a normal request.
+Match the argument ignoring case and extra spaces.
 
-Write the settings file with nothing in it but the word and a trailing newline.
-
-Match the argument ignoring case and extra spaces, so `/dont-punt  Always` means `always`.
-
-If your context has a line starting `DONT-PUNT ACTIVE`, the rules loaded at session start. `status` should say so.
-
-The settings commands work only in Claude Code, and only with the plugin's hooks, which the GitHub install includes. Before writing the settings file, check that `hooks/hooks.json` exists two folders above this skill's folder. If you are not in Claude Code, or that file is missing (for example after a Claude directory install or a skill upload), never write the file, even if the path exists: it would change nothing. Instead, for always-on, suggest adding the line `Always use the dont-punt skill.` to CLAUDE.md in Claude Code, or to profile preferences in the Claude app. Without the skill installed at all, the paste-in block in the README (https://github.com/timothymcurtis/dont-punt#always-on) does the same job.
+To keep the rules on in every conversation, suggest adding the line `Always use the dont-punt skill.` to the user's profile preferences or project instructions.
 
 ## Pre-send check
 
