@@ -11,6 +11,7 @@ One skill file holds every rule. Two small hooks load it, and a one-word setting
 | `hooks/subagent-start.mjs` | On `SubagentStart`, when the setting is `always`, adds the short paste-in block to each subagent's context. Subagents start fresh and never see the session-start text. |
 | `hooks/settings.mjs` | Finds and reads the settings file. |
 | `snippets/paste-in.md` | The short always-on version of the rules, for Claude.ai instructions, CLAUDE.md, AGENTS.md and other tools. The README and INSTALL include it word for word. |
+| `directory/` | The Claude directory edition: the same SKILL.md plus a manifest, icon, README and license, with no hooks or scripts (the directory doesn't accept them from unverified publishers). Rebuilt by `npm run directory`; a test fails if its skill drifts from the main one. |
 | `scripts/package.mjs` | Builds `dist/dont-punt.zip` (a `dont-punt/` folder with `SKILL.md`) for Claude.ai upload. Attached to each GitHub release. |
 
 No runtime dependencies. The hooks need Node 18 or newer.

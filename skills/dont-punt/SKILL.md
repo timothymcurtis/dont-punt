@@ -116,7 +116,7 @@ Match the argument ignoring case and extra spaces, so `/dont-punt  Always` means
 
 If your context has a line starting `DONT-PUNT ACTIVE`, the rules loaded at session start. `status` should say so.
 
-The settings commands work only in Claude Code. Write the settings file only when you know you are in Claude Code. Anywhere else, never write it, even if the path exists: it would change nothing. Say so, and for always-on point to the paste-in block in the README (https://github.com/timothymcurtis/dont-punt#always-on), which goes in the profile preferences or a project's instructions.
+The settings commands work only in Claude Code, and only with the plugin's hooks, which the GitHub install includes. Before writing the settings file, check that `hooks/hooks.json` exists two folders above this skill's folder. If you are not in Claude Code, or that file is missing (for example after a Claude directory install or a skill upload), never write the file, even if the path exists: it would change nothing. Instead, for always-on, suggest adding the line `Always use the dont-punt skill.` to CLAUDE.md in Claude Code, or to profile preferences in the Claude app. Without the skill installed at all, the paste-in block in the README (https://github.com/timothymcurtis/dont-punt#always-on) does the same job.
 
 ## Pre-send check
 

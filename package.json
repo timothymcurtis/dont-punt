@@ -5,6 +5,12 @@
   "type": "module",
   "description": "Stops Claude from handing back gaps it could fill with a free, read-only lookup.",
   "license": "MIT",
-  "engines": { "node": ">=18" },
-  "scripts": { "test": "node --test tests/*.test.mjs", "package": "node scripts/package.mjs" }
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "package": "node scripts/package.mjs",
+    "directory": "node scripts/build-directory.mjs"
+  }
 }
