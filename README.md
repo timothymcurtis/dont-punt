@@ -97,6 +97,12 @@ Measured on 28 eval cases in a made-up sandbox (local docs, a fake wiki, and a m
 
 Cost per run is about 3% higher with the skill.
 
+## What the plugin runs
+
+- **Two hooks.** `hooks/session-start.mjs` (SessionStart) and `hooks/subagent-start.mjs` (SubagentStart) run with Node. Each reads the one-word settings file and, if it says `always`, prints the rules from this plugin's own files into Claude's context. They make no network calls, write nothing, and exit quietly on any error.
+- **One file written, only when you ask.** `/dont-punt always` and `/dont-punt ondemand` have Claude write that one word to `~/.claude/dont-punt` (or `$CLAUDE_CONFIG_DIR/dont-punt`). Nothing else is stored.
+- **No data leaves your machine** because of the plugin. Any lookups Claude does are through tools you already have and approve as usual.
+
 ## How it compares
 
 Anthropic's [skill authoring guide](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) tells authors "solve, don't punt." This skill holds Claude to the same rule.
